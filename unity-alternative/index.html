@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" data-type="software" data-tone="dark" data-mode="dark" data-radius="sharp" data-buttons="tonal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Open-source Unity alternative | Unbound Engine</title>
+  <meta name="description" content="Decide whether Unbound Engine fits your Unity 6.0 game. See which files you keep, what still depends on Unity and how to try one scene on a separate branch.">
+  <link rel="canonical" href="https://unboundengine.dev/unity-alternative/">
+  <meta property="og:site_name" content="Unbound Engine">
+  <meta property="og:title" content="Open-source Unity alternative | Unbound Engine">
+  <meta property="og:description" content="Decide whether Unbound Engine fits your Unity 6.0 game. See which files you keep, what still depends on Unity and how to try one scene on a separate branch.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://unboundengine.dev/unity-alternative/">
+  <meta property="og:image" content="https://unboundengine.dev/share.jpg">
+  <meta property="og:image:alt" content="Unbound Editor with a balloon selected above the floating islands in Skybell">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="robots" content="max-image-preview:large, max-video-preview:-1">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://unboundengine.dev/unity-alternative/#guide",
+      "headline": "An open-source Unity alternative for existing projects",
+      "description": "Decide whether Unbound Engine fits your Unity 6.0 game. See which files you keep, what still depends on Unity and how to try one scene on a separate branch.",
+      "url": "https://unboundengine.dev/unity-alternative/",
+      "inLanguage": "en",
+      "image": "https://unboundengine.dev/share.jpg",
+      "about": {
+        "@id": "https://unboundengine.dev/#engine",
+        "@type": "SoftwareApplication",
+        "name": "Unbound Engine",
+        "url": "https://unboundengine.dev/"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://unboundengine.dev/#website",
+        "url": "https://unboundengine.dev/",
+        "name": "Unbound Engine"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Unbound Engine",
+          "item": "https://unboundengine.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Unity alternative",
+          "item": "https://unboundengine.dev/unity-alternative/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a0d14">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/hostgrotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/system.css">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/guide.css">
+</head>
+<body>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#guide">Skip to content</a>
+    <a class="nav__logo" href="/"><span class="brand-mark" aria-hidden="true"></span>Unbound</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="/run-unity-project-without-unity/">Run a project</a></div>
+      <div class="nav__item"><a class="nav__link" href="/unity-compatibility/">Compatibility</a></div>
+      <div class="nav__item"><a class="nav__link" href="/unity-alternative/" aria-current="page">Unity alternative</a></div>
+      <div class="nav__item"><a class="nav__link" href="/ai-development/">AI and MCP</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="https://github.com/ShayperCool/unbound"><span class="github-mark" aria-hidden="true"></span>GitHub</a>
+      <a class="btn btn--primary" href="/#install">Get Unbound</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-label="Menu" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<main class="wrap guide">
+  <article id="guide">
+    <div class="crumbs"><a href="/">Unbound Engine</a> <span aria-hidden="true">/</span> Unity alternative</div>
+    <h1>An open-source Unity alternative for existing projects</h1>
+    <p class="answer">Unbound Engine is an MIT-licensed game engine and editor that implements Unity APIs. It opens supported Unity 6.0 projects in place, so you can try a scene with its existing C# scripts, prefabs and asset references before deciding how much of your workflow to move.</p>
+    <h2 id="files">What happens to the project?</h2>
+    <p>Unbound reads Unity’s serialized scenes and prefabs. The <code>.meta</code> files keep the IDs that connect a script or asset to the objects using it. Keep those files alongside the assets when copying the project.</p>
+    <figure class="project">
+      <figcaption>One project folder, shared by both editors</figcaption>
+      <ul>
+        <li><code>Assets/</code><span>Scenes, scripts, prefabs and their IDs</span></li>
+        <li><code>Packages/</code><span>Package manifest and lock file</span></li>
+        <li><code>ProjectSettings/</code><span>Editor version and project configuration</span></li>
+        <li><code>Library/Unbound/</code><span>Local cache and logs for Unbound</span></li>
+      </ul>
+    </figure>
+    <p>You can edit a scene in Unbound and open it again in Unity. Opening a project may generate missing metadata and a package lock. Editor scripts can also modify assets and settings. Review your working tree after the first session.</p>
+    <h2 id="fit">When does Unbound fit?</h2>
+    <dl>
+      <dt>You iterate on gameplay in C#</dt>
+      <dd>Run a scene from source and reload changes as you save. Unbound runs your C# code on CoreCLR. Its Rust renderer and native physics systems implement the behavior behind the Unity API.</dd>
+      <dt>You run tests or work with a coding agent</dt>
+      <dd>Use <code>unbound test -p .</code> to run Unity Test Framework tests and collect NUnit XML. The <a href="/ai-development/">built-in MCP server</a> also lets an agent inspect and edit a running session.</dd>
+      <dt>Your team still uses the Unity Editor</dt>
+      <dd>Start with a task you can verify in both editors, such as changing a scene object’s transform. Check the saved YAML and the behavior in Play mode before sharing the change.</dd>
+    </dl>
+    <h2 id="limits">What still depends on Unity?</h2>
+    <p>Unbound uses reference assemblies, resources, shaders and built-in packages from a Unity installation or archive. Unity’s terms apply to those files. The <a href="https://github.com/ShayperCool/unbound/blob/v6.0.2/LICENSE">MIT license</a> covers Unbound’s own code.</p>
+    <p>Check <a href="/unity-compatibility/">version and feature support</a> before committing to a switch. Unbound 6.0.2 targets the Unity 6000.0 family. HDRP is unsupported. A custom inspector, importer or native plugin may rely on behavior outside the tested cases.</p>
+    <h2 id="trial">Try one representative scene</h2>
+    <p>Pick a scene with the systems your game depends on. Start from a clean checkout, run the diagnostics below and open it in Unbound. Use a copy if the project contains untracked assets.</p>
+    <div class="snippet"><code>unbound doctor -p .</code></div>
+    <div class="snippet"><code>unbound api-gaps -p .</code></div>
+    <div class="snippet"><code>unbound edit -p .</code></div>
+    <p>Check the camera output, controls, collisions and UI. Make one small edit, save and inspect <code>git status</code> and <code>git diff</code>. Reopen the scene in Unity and repeat the same actions. You can <a href="/run-unity-project-without-unity/#round-trip">rehearse this with the sample project</a> first.</p>
+    <nav class="related" aria-label="Related guides"><a href="/run-unity-project-without-unity/">Run a project</a><a href="/unity-compatibility/">Compatibility</a><a href="/ai-development/">AI and MCP</a></nav>
+  </article>
+  <aside>
+    <nav aria-label="On this page">
+      <h2>On this page</h2>
+      <a href="#files">What happens to the project?</a>
+      <a href="#fit">When does Unbound fit?</a>
+      <a href="#limits">What still depends on Unity?</a>
+      <a href="#trial">Try one representative scene</a>
+    </nav>
+    <a class="source" href="https://github.com/ShayperCool/unbound/releases/tag/v6.0.2">Unbound v6.0.2 on GitHub</a>
+  </aside>
+</main>
+<footer class="wrap guide-footer">
+  <a href="/">Unbound Engine</a>
+  <a href="https://github.com/ShayperCool/unbound#use">CLI reference</a>
+  <a href="https://github.com/ShayperCool/unbound/issues">Report an issue</a>
+  <span>Unbound is independent of Unity Technologies.</span>
+</footer>
+<script type="module" src="/assets/system.js"></script>
+<script type="module" src="/copy.js"></script>
+<script type="module" src="/guide.js"></script>
+</body>
+</html>

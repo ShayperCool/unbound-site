@@ -1,0 +1,78 @@
+{
+  "engine": "Unbound Engine",
+  "release": "v6.0.2",
+  "unityFamily": "6000.0",
+  "referenceEditor": "6000.0.71f1",
+  "referenceProjectCount": 735,
+  "coverageNote": "Statuses apply to the listed features. Reference counts describe stored Unity captures, not passing tests.",
+  "url": "https://unboundengine.dev/unity-compatibility/",
+  "knownGaps": "https://github.com/ShayperCool/unbound/blob/v6.0.2/docs/COMPATIBILITY_GAPS.md",
+  "features": [
+    {
+      "area": "Built-in rendering",
+      "status": "Supported",
+      "scope": "Forward, Deferred and Vertex Lit lighting. Check custom shaders on the target graphics backend.",
+      "source": "https://github.com/ShayperCool/unbound/tree/v6.0.2/tests/projects/lighting"
+    },
+    {
+      "area": "URP 17",
+      "status": "Supported",
+      "scope": "Forward, Forward+, Deferred, camera stacking and the 2D Renderer. Check any custom render passes.",
+      "source": "https://github.com/ShayperCool/unbound/tree/v6.0.2/tests/projects/urp"
+    },
+    {
+      "area": "HDRP",
+      "status": "Unsupported",
+      "scope": "Projects that require the High Definition Render Pipeline cannot use that pipeline in this release.",
+      "source": "https://github.com/ShayperCool/unbound/blob/v6.0.2/README.md#feature-parity"
+    },
+    {
+      "area": "Scenes and prefabs",
+      "status": "Partial",
+      "scope": "Scene saves and prefab overrides work. Applying changes to a variant base has limitations.",
+      "source": "https://github.com/ShayperCool/unbound/tree/v6.0.2/tests/projects/prefabstructuralsaves"
+    },
+    {
+      "area": "C# and Editor API",
+      "status": "Partial",
+      "scope": "C# runs on CoreCLR. Some UnityEditor types are stubs and some editor windows are incomplete.",
+      "source": "https://github.com/ShayperCool/unbound/tree/v6.0.2/tests/projects/editorwindowgui"
+    },
+    {
+      "area": "Physics",
+      "status": "Supported",
+      "scope": "PhysX handles 3D bodies, collisions and queries. Box2D handles 2D physics.",
+      "source": "https://github.com/ShayperCool/unbound/tree/v6.0.2/tests/projects/physics"
+    },
+    {
+      "area": "Animation",
+      "status": "Supported",
+      "scope": "Animator, legacy animation, humanoids, generic rigs and root motion.",
+      "source": "https://github.com/ShayperCool/unbound/tree/v6.0.2/tests/projects/animatorapi"
+    },
+    {
+      "area": "UI and text",
+      "status": "Supported",
+      "scope": "Runtime uGUI, TextMeshPro and UI Toolkit. Check package editor scripts separately.",
+      "source": "https://github.com/ShayperCool/unbound/tree/v6.0.2/tests/projects/canvasrenderorder"
+    },
+    {
+      "area": "Audio",
+      "status": "Supported",
+      "scope": "AudioSource playback, 3D sound, mixers and effects. Test platform-specific audio plugins separately.",
+      "source": "https://github.com/ShayperCool/unbound/tree/v6.0.2/tests/projects/audioreverb"
+    },
+    {
+      "area": "Navigation",
+      "status": "Partial",
+      "scope": "Agents, obstacles and runtime NavMesh builds work. Runtime height mesh generation has gaps.",
+      "source": "https://github.com/ShayperCool/unbound/tree/v6.0.2/tests/projects/navmesh"
+    },
+    {
+      "area": "Model import",
+      "status": "Partial",
+      "scope": "FBX and OBJ import directly. Blender files require Blender. DAE, 3DS, DXF, MAX, MA and MB are unsupported.",
+      "source": "https://github.com/ShayperCool/unbound/blob/v6.0.2/README.md#feature-parity"
+    }
+  ]
+}

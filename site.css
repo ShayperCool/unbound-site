@@ -117,6 +117,7 @@ p code { white-space: normal; overflow-wrap: anywhere; }
 /* The two panes share a single frame. The terminal keeps commands selectable at every width. */
 #workflow.section { padding-top: clamp(24px, 3vw, 44px); }
 #workflow .wrap { gap: 16px; }
+#workflow .wrap > .link { align-self: flex-start; }
 #gui-guide .t-lead code { white-space: nowrap; }
 #workflow .t-lead, .stack-5 p.t-lead { color: #b5c0d1; }
 .app.frame::before { content: none; }

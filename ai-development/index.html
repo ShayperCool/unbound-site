@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" data-type="software" data-tone="dark" data-mode="dark" data-radius="sharp" data-buttons="tonal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AI agents and MCP for Unity projects | Unbound Engine</title>
+  <meta name="description" content="Connect an AI coding agent to Unbound Engine via MCP. Share a running editor or start a private session to inspect a scene, edit an object and verify the change.">
+  <link rel="canonical" href="https://unboundengine.dev/ai-development/">
+  <meta property="og:site_name" content="Unbound Engine">
+  <meta property="og:title" content="AI agents and MCP for Unity projects | Unbound Engine">
+  <meta property="og:description" content="Connect an AI coding agent to Unbound Engine via MCP. Share a running editor or start a private session to inspect a scene, edit an object and verify the change.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://unboundengine.dev/ai-development/">
+  <meta property="og:image" content="https://unboundengine.dev/share.jpg">
+  <meta property="og:image:alt" content="Unbound Editor with a balloon selected above the floating islands in Skybell">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="robots" content="max-image-preview:large, max-video-preview:-1">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://unboundengine.dev/ai-development/#guide",
+      "headline": "Use AI agents with Unity projects over MCP",
+      "description": "Connect an AI coding agent to Unbound Engine via MCP. Share a running editor or start a private session to inspect a scene, edit an object and verify the change.",
+      "url": "https://unboundengine.dev/ai-development/",
+      "inLanguage": "en",
+      "image": "https://unboundengine.dev/share.jpg",
+      "about": {
+        "@id": "https://unboundengine.dev/#engine",
+        "@type": "SoftwareApplication",
+        "name": "Unbound Engine",
+        "url": "https://unboundengine.dev/"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://unboundengine.dev/#website",
+        "url": "https://unboundengine.dev/",
+        "name": "Unbound Engine"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Unbound Engine",
+          "item": "https://unboundengine.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI and MCP",
+          "item": "https://unboundengine.dev/ai-development/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a0d14">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/hostgrotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/system.css">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/guide.css">
+</head>
+<body>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#guide">Skip to content</a>
+    <a class="nav__logo" href="/"><span class="brand-mark" aria-hidden="true"></span>Unbound</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="/run-unity-project-without-unity/">Run a project</a></div>
+      <div class="nav__item"><a class="nav__link" href="/unity-compatibility/">Compatibility</a></div>
+      <div class="nav__item"><a class="nav__link" href="/unity-alternative/">Unity alternative</a></div>
+      <div class="nav__item"><a class="nav__link" href="/ai-development/" aria-current="page">AI and MCP</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="https://github.com/ShayperCool/unbound"><span class="github-mark" aria-hidden="true"></span>GitHub</a>
+      <a class="btn btn--primary" href="/#install">Get Unbound</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-label="Menu" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<main class="wrap guide">
+  <article id="guide">
+    <div class="crumbs"><a href="/">Unbound Engine</a> <span aria-hidden="true">/</span> AI and MCP</div>
+    <h1>Use AI agents with Unity projects over MCP</h1>
+    <p class="answer">Unbound Engine has a built-in Model Context Protocol (MCP) server. A coding agent can inspect your selection, edit a prefab or run tests against a Unity 6.0 project while you watch the same editor window. You can also let the client start a separate session.</p>
+    <h2 id="shared">Share your editor window</h2>
+    <p>Start with a clean working tree in a trusted project. Once you have <a href="/run-unity-project-without-unity/#requirements">installed the prerequisites</a>, run this from the project root.</p>
+    <div class="snippet"><code>unbound edit -p . --mcp-http 127.0.0.1:7842</code></div>
+    <p>In your MCP client, choose <strong>Streamable HTTP</strong> and enter the following server URL. Keep it on the loopback interface. A connected client can change project files.</p>
+    <div class="snippet"><code>http://127.0.0.1:7842/mcp</code></div>
+    <p>Set the client’s Bearer token to the <code>authToken</code> value from <code>Library/Unbound/EditSession/mcp-http.json</code> in the project. By default, Unbound generates a fresh token each time it starts. Keep it in the client’s private credential settings and out of chat and version control.</p>
+    <p>Select an object in the Hierarchy. Ask the agent to check the selection before giving it permission to edit.</p>
+    <blockquote>Read the current editor selection. Tell me the object name, its parent and its local position. Leave the scene unchanged.</blockquote>
+    <h2 id="stdio">Let the client start Unbound</h2>
+    <p>For a separate process, use standard input and output (stdio). Clients that accept an <code>mcpServers</code> JSON object can use this configuration. Replace the project path with an absolute path. On Windows you can use forward slashes in the JSON path.</p>
+    <div class="snippet"><code>{
+  "mcpServers": {
+    "unbound-edit": {
+      "command": "unbound",
+      "args": [
+        "edit", "-p",
+        "/path/to/your-unity-project",
+        "--headless", "--mcp-stdio"
+      ]
+    }
+  }
+}</code></div>
+    <p>Remove <code>--headless</code> to see the client’s window. Use a separate checkout if another editor is writing to the project. To work with the selection in an existing session, use its HTTP endpoint.</p>
+    <h2 id="verify">Verify the connection</h2>
+    <p>Ask the agent to call <code>session_status</code> and wait until the phase is <code>edit</code>. Have it call <code>scene_hierarchy</code> with a depth of one. In the <a href="https://github.com/ShayperCool/unbound-showcase">sample project</a>, check that the active scene is <code>Assets/Scenes/Skybell.unity</code>.</p>
+    <p>Try a reversible change in the shared window. Select a balloon in the scene and ask the agent to do the following.</p>
+    <blockquote>Record the selected balloon’s local position. Raise it by one unit on its local Y axis, read the new value back and show me the change. Wait for my confirmation before saving.</blockquote>
+    <p>Inspect the transform and undo the edit or save it and review the scene diff. For a gameplay change, ask the agent to enter Play mode, check the console for exceptions and stop playback.</p>
+    <h2 id="troubleshooting">Resolve common errors</h2>
+    <dl>
+      <dt>HTTP returns 401 Unauthorized</dt>
+      <dd>Refresh the token from the current session file. Clients with custom HTTP headers need <code>Authorization: Bearer &lt;token&gt;</code>. If your client cannot send a token, use stdio.</dd>
+      <dt>The client cannot start Unbound</dt>
+      <dd>Run <code>unbound --version</code> from a terminal. If the desktop client has a different PATH, set <code>command</code> to the absolute executable path. Open the project once interactively to resolve any Unity file prompts.</dd>
+      <dt>The tool list looks short</dt>
+      <dd>Use <code>tool_search</code> to find tools by name or domain, then <code>tool_call</code> to invoke the selected tool. The <a href="https://github.com/ShayperCool/unbound/blob/v6.0.2/docs/EDIT_MCP.md">MCP reference</a> lists the available operations.</dd>
+      <dt>An object handle has expired</dt>
+      <dd>After a scene change, Play mode transition or C# reload, query the hierarchy again to obtain current handles. The MCP connection can remain open.</dd>
+    </dl>
+    <nav class="related" aria-label="Related guides"><a href="/run-unity-project-without-unity/">Run a project</a><a href="/unity-compatibility/">Compatibility</a><a href="/unity-alternative/">Unity alternative</a></nav>
+  </article>
+  <aside>
+    <nav aria-label="On this page">
+      <h2>On this page</h2>
+      <a href="#shared">Share your editor window</a>
+      <a href="#stdio">Let the client start Unbound</a>
+      <a href="#verify">Verify the connection</a>
+      <a href="#troubleshooting">Resolve common errors</a>
+    </nav>
+    <a class="source" href="https://github.com/ShayperCool/unbound/releases/tag/v6.0.2">Unbound v6.0.2 on GitHub</a>
+  </aside>
+</main>
+<footer class="wrap guide-footer">
+  <a href="/">Unbound Engine</a>
+  <a href="https://github.com/ShayperCool/unbound#use">CLI reference</a>
+  <a href="https://github.com/ShayperCool/unbound/issues">Report an issue</a>
+  <span>Unbound is independent of Unity Technologies.</span>
+</footer>
+<script type="module" src="/assets/system.js"></script>
+<script type="module" src="/copy.js"></script>
+<script type="module" src="/guide.js"></script>
+</body>
+</html>

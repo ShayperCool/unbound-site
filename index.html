@@ -5,16 +5,83 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="page-type" content="software">
   <meta name="site-kind" content="software">
-  <title>Unbound — Work on your game without Unity</title>
-  <meta name="description" content="Unbound is an open-source game engine and editor for Unity 6 projects. Edit scenes, hot reload C# and run tests on Linux, Windows and macOS.">
+  <title>Unbound Engine — Open-source game engine for Unity 6 projects</title>
+  <meta name="description" content="Open, edit and run Unity 6.0 projects without launching the Unity Editor. Keep your scenes, prefabs and C# scripts. Get Unbound Engine for Linux, Windows or macOS.">
   <link rel="canonical" href="https://unboundengine.dev/">
-  <meta property="og:title" content="Unbound — Work on your game without Unity">
-  <meta property="og:description" content="An open-source game engine and editor for Unity 6 projects. Keep your scenes, prefabs and C# scripts in their original formats.">
+  <meta property="og:site_name" content="Unbound Engine">
+  <meta property="og:title" content="Unbound Engine — Open-source game engine for Unity 6 projects">
+  <meta property="og:description" content="Open, edit and run Unity 6.0 projects without launching the Unity Editor. Keep your scenes, prefabs and C# scripts. Get Unbound Engine for Linux, Windows or macOS.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://unboundengine.dev/">
   <meta property="og:image" content="https://unboundengine.dev/share.jpg">
   <meta property="og:image:alt" content="Unbound Editor with a balloon selected above the floating islands in Skybell">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="robots" content="max-image-preview:large, max-video-preview:-1">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://unboundengine.dev/#website",
+      "name": "Unbound Engine",
+      "alternateName": "Unbound",
+      "url": "https://unboundengine.dev/",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://unboundengine.dev/#page",
+      "url": "https://unboundengine.dev/",
+      "name": "Unbound Engine — Open-source game engine for Unity 6 projects",
+      "isPartOf": {
+        "@id": "https://unboundengine.dev/#website"
+      },
+      "mainEntity": {
+        "@id": "https://unboundengine.dev/#engine"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://unboundengine.dev/#engine",
+      "name": "Unbound Engine",
+      "alternateName": "Unbound",
+      "url": "https://unboundengine.dev/",
+      "description": "Open, edit and run Unity 6.0 projects without launching the Unity Editor. Keep your scenes, prefabs and C# scripts. Get Unbound Engine for Linux, Windows or macOS.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": [
+        "Linux x86_64",
+        "Windows x86_64",
+        "macOS arm64"
+      ],
+      "softwareRequirements": ".NET 10 runtime and Unity reference files for the project version",
+      "license": "https://github.com/ShayperCool/unbound/blob/main/LICENSE",
+      "sameAs": "https://github.com/ShayperCool/unbound",
+      "image": "https://unboundengine.dev/icon.svg",
+      "screenshot": "https://unboundengine.dev/media/showcase.webp",
+      "downloadUrl": "https://github.com/ShayperCool/unbound/releases/latest",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "video": {
+        "@id": "https://unboundengine.dev/#showreel"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://unboundengine.dev/#showreel",
+      "name": "One scene. Two editors.",
+      "description": "Open the Skybell project in Unity, play it in Unbound Engine, then return to Unity with the same project files.",
+      "thumbnailUrl": "https://unboundengine.dev/media/showcase.webp",
+      "uploadDate": "2026-12-13T17:40:44Z",
+      "duration": "PT1M20S",
+      "contentUrl": "https://unboundengine.dev/media/unbound-unity-skybell.mp4"
+    }
+  ]
+}
+  </script>
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0a0d14">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -45,7 +112,7 @@
       <div class="nav__item"><a class="nav__link" href="#workflow">Workflow</a></div>
       <div class="nav__item"><a class="nav__link" href="#engine">Engine</a></div>
       <div class="nav__item"><a class="nav__link" href="#compatibility">Compatibility</a></div>
-      <div class="nav__item"><a class="nav__link" href="https://github.com/ShayperCool/unbound#use">Docs <span aria-hidden="true">↗</span></a></div>
+      <div class="nav__item"><a class="nav__link" href="/run-unity-project-without-unity/">Guides</a></div>
     </nav>
     <div class="nav__actions">
       <a class="nav__link" href="https://github.com/ShayperCool/unbound"><span class="github-mark" aria-hidden="true"></span>GitHub</a>
@@ -62,7 +129,7 @@
       <div class="hero__c">
         <a class="release" href="https://github.com/ShayperCool/unbound/releases/latest"><span>MIT License</span> Latest release <span aria-hidden="true">→</span></a>
         <h1 id="intro">Work on your game without Unity</h1>
-        <p class="hero__lead">Unbound is an open-source game engine and editor for Unity 6 projects. Edit scenes, tweak prefabs and hot reload C# as you work.</p>
+        <p class="hero__lead">Unbound Engine is an open-source game engine and editor for Unity 6.0 projects. Edit scenes, tweak prefabs and hot reload C# as you work.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="#install">Get Unbound</a>
           <a class="btn btn--secondary" href="https://github.com/ShayperCool/unbound"><span class="github-mark" aria-hidden="true"></span>View on GitHub</a>
@@ -122,9 +189,9 @@
             </div>
             <div role="tabpanel" id="pane-mcp" aria-labelledby="cmd-mcp" hidden>
               <h3>A shared editing session</h3>
-              <p>Connect an MCP client to the editor. Your agent can inspect the selected object, edit prefabs and run tests in the same session.</p>
+              <p>Connect an MCP client with the session’s Bearer token to inspect objects, edit prefabs and run tests in the same window.</p>
               <div class="snippet"><code>unbound edit -p . --mcp-http 127.0.0.1:7842</code></div>
-              <p>For a client that starts its own process, use the stdio transport.</p>
+              <p>For stdio, let the client start Unbound. <a class="inline-link" href="/ai-development/">See MCP setup</a></p>
               <div class="snippet"><code>unbound edit -p . --headless --mcp-stdio</code></div>
             </div>
             <div role="tabpanel" id="pane-test" aria-labelledby="cmd-test" hidden>
@@ -175,6 +242,7 @@
           </div>
         </div>
       </div>
+      <a class="link" href="/run-unity-project-without-unity/">Run an existing Unity project</a>
     </div>
   </section>
 
@@ -190,6 +258,7 @@
             <li><span class="rows__name">Audio</span><p>A native mixer handles effects and 3D sound.</p></li>
           </ul>
           <a class="link" href="https://github.com/ShayperCool/unbound/blob/main/docs/ARCHITECTURE.md">Read the architecture guide</a>
+          <a class="link" href="/unity-alternative/">Unbound as a Unity alternative</a>
         </div>
         <div class="span-6 start-7 diagram">
           <div class="dg" data-diagram>
@@ -229,7 +298,7 @@
       <div class="span-5 stack-5">
         <h2 id="support">Unity compatibility FAQ</h2>
         <p class="t-lead">Unbound targets Unity 6.0 and uses 6000.0.71f1 as its reference. Some editor APIs are still stubs.</p>
-        <a class="link" href="https://github.com/ShayperCool/unbound/blob/main/docs/COMPATIBILITY_GAPS.md"><img loading="lazy" data-icon="github" width="24" height="24" src="assets/icons/github.svg" alt="">See known gaps on GitHub</a>
+        <a class="link" href="/unity-compatibility/">Check Unity compatibility and known gaps</a>
       </div>
       <div class="faq span-6 start-7">
         <div class="faq__item"><h3>Do I need the Unity Editor installed?</h3><p>No. Unbound uses files from a Hub installation or asks to download a Unity archive once. Allow several GB. Unity’s terms apply.</p></div>
@@ -253,8 +322,8 @@
     <div class="closing__links">
       <div class="grid">
         <div class="span-4"><a class="nav__logo" href="#top"><span class="brand-mark" aria-hidden="true"></span>Unbound</a></div>
-        <div class="span-2 footer__col"><h3>Engine</h3><ul><li><a href="#workflow">Workflow</a></li><li><a href="#compatibility">Compatibility</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Developers</h3><ul><li><a href="https://github.com/ShayperCool/unbound#use">Docs</a></li><li><a href="https://github.com/ShayperCool/unbound#interactive-edit-mode--mcp-setup">MCP setup</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Engine</h3><ul><li><a href="#workflow">Workflow</a></li><li><a href="/unity-compatibility/">Compatibility</a></li><li><a href="/unity-alternative/">Unity alternative</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Developers</h3><ul><li><a href="https://github.com/ShayperCool/unbound#use">Docs</a></li><li><a href="/run-unity-project-without-unity/">Run a project</a></li><li><a href="/ai-development/">AI and MCP setup</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Project</h3><ul><li><a href="https://github.com/ShayperCool/unbound">GitHub</a></li><li><a href="https://github.com/ShayperCool/unbound/issues">Issues</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Downloads</h3><ul><li><a href="https://github.com/ShayperCool/unbound/releases">Releases</a></li><li><a href="https://github.com/ShayperCool/unbound-showcase">Demo project</a></li></ul></div>
       </div>
