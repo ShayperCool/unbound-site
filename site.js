@@ -81,8 +81,14 @@ for (const button of document.querySelectorAll('.zoom')) {
     expanded.src = image.src;
     expanded.alt = image.alt;
     viewer.showModal();
-    viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;
-    viewport.scrollTop = 0;
+    // Focus on the Open button at the right edge, or the centered modal and toolbar.
+    const focus = button.closest('#gui-open') ? 1 : 0.5;
+    function positionImage() {
+      viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) * focus;
+      viewport.scrollTop = 0;
+    }
+    expanded.onload = positionImage;
+    if (expanded.complete) positionImage();
   });
 }
 viewer.addEventListener('click', event => {

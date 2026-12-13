@@ -104,6 +104,7 @@ p code { white-space: normal; overflow-wrap: anywhere; }
 
 /* The two panes share a single frame. The terminal keeps commands selectable at every width. */
 #workflow .wrap { gap: 20px; }
+#gui-guide .t-lead code { white-space: nowrap; }
 #workflow .t-lead, .stack-5 p.t-lead { color: #b5c0d1; }
 .app.frame::before { content: none; }
 .ui.app { font: inherit; color: var(--ink); letter-spacing: inherit; }
@@ -327,6 +328,11 @@ body:has(dialog[open]) { overflow: hidden; }
   #workflow .t-lead { font-size: 16px; }
   .modes button { font-size: 15px; }
   .terminal [role="tabpanel"]:not([hidden]) { padding-block: 16px; gap: 12px; }
+  .zoom { container-type: inline-size; }
+  #gui-pick .zoom img, #gui-play .zoom img {
+    object-fit: cover; max-height: 112cqw; margin-block: auto;
+  }
+  #gui-open .zoom img { object-fit: cover; max-height: 73cqw; object-position: 100% top; margin-block: auto; }
   .zoom svg { right: 6px; bottom: 6px; width: 34px; height: 34px; padding: 7px; }
   #viewer img { min-width: 800px; max-width: none; max-height: none; }
   #viewer .viewport { max-height: 80svh; }
