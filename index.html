@@ -6,7 +6,7 @@
   <meta name="page-type" content="software">
   <meta name="site-kind" content="software">
   <title>Unbound — Open-source game engine for Unity projects</title>
-  <meta name="description" content="Run Unity 6 projects from source on Linux and macOS, hot reload C# and assets, and automate tests with the Unbound CLI.">
+  <meta name="description" content="Run Unity 6 projects from source on Linux, Windows and macOS, hot reload C# and assets, and automate tests with the Unbound CLI.">
   <link rel="canonical" href="https://unboundengine.dev/">
   <meta property="og:title" content="Unbound — A game engine for Unity projects">
   <meta property="og:description" content="Open a project from the terminal. Run it from source, edit live and test headlessly with Rust and CoreCLR.">
@@ -60,7 +60,7 @@
   <section class="hero hero--centred bg-topglow" data-enter aria-labelledby="intro">
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
-        <a class="release" href="https://github.com/ShayperCool/unbound/releases/tag/v6.0.1"><span>v6.0.1</span> Release notes <span aria-hidden="true">→</span></a>
+        <a class="release" href="https://github.com/ShayperCool/unbound/releases/latest"><span>MIT</span> Latest release <span aria-hidden="true">→</span></a>
         <h1 id="intro">A game engine for Unity projects</h1>
         <p class="hero__lead">Unbound is an open-source runtime for Unity 6. Play your game from source without opening the Editor or building a player.</p>
         <div class="btn-row">
@@ -92,53 +92,94 @@
 
   <section class="section" id="workflow" aria-labelledby="workflow-title">
     <div class="wrap">
-      <div class="grid">
-        <h2 class="span-5" id="workflow-title">Unbound CLI workflow</h2>
-        <p class="t-lead span-6 start-7">Run these commands in the root of your Unity project. Unbound reads scenes, prefabs and .meta files, resolves packages and compiles C# scripts.</p>
-      </div>
-      <div class="ui ui-panel app frame fill" aria-label="Unbound command guide" role="group">
-        <div class="app__pane app__pane--list command-list" role="tablist" aria-orientation="vertical" aria-label="Workflow commands">
-          <button type="button" role="tab" id="cmd-run" aria-selected="true" aria-controls="pane-run"><span>Run</span><small>Play with hot reload</small></button>
-          <button type="button" role="tab" id="cmd-edit" aria-selected="false" aria-controls="pane-edit"><span>Edit</span><small>Work in the scene view</small></button>
-          <button type="button" role="tab" id="cmd-mcp" aria-selected="false" aria-controls="pane-mcp"><span>MCP</span><small>Connect an AI agent</small></button>
-          <button type="button" role="tab" id="cmd-test" aria-selected="false" aria-controls="pane-test"><span>Test</span><small>Run tests in CI</small></button>
-          <button type="button" role="tab" id="cmd-check" aria-selected="false" aria-controls="pane-check"><span>Check</span><small>Find compatibility gaps</small></button>
+      <div class="workflow-head">
+        <h2 id="workflow-title">Unity project workflow</h2>
+        <div class="modes" role="tablist" aria-label="Choose an interface">
+          <button type="button" role="tab" id="mode-cli" aria-selected="true" aria-controls="cli-guide">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 5 5 5-5 5m7 0h7"/></svg>CLI
+          </button>
+          <button type="button" role="tab" id="mode-gui" aria-selected="false" aria-controls="gui-guide">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M2 7h16M7 7v10"/></svg>GUI
+          </button>
         </div>
-        <div class="app__pane app__pane--open terminal">
-          <div class="terminal-top"><span aria-hidden="true">›_</span> Terminal <span class="terminal-path">~/projects/my-game</span></div>
-          <div role="tabpanel" id="pane-run" aria-labelledby="cmd-run">
-            <h3>Run your game</h3>
-            <p>Start in your project folder. Unbound opens the first scene in Build Settings and reloads C# scripts and assets as you edit them.</p>
-            <div class="snippet"><code>unbound run -p .</code></div>
-            <p>To start in a specific scene, pass its path from the project root.</p>
-            <div class="snippet"><code>unbound run -p . --scene Assets/Scenes/Level1.unity</code></div>
+      </div>
+      <div id="cli-guide" class="workflow-view fill" role="tabpanel" aria-labelledby="mode-cli">
+        <p class="t-lead">Run these commands from your project folder. Unbound reads Unity scenes, prefabs, packages and C# scripts.</p>
+        <div class="ui ui-panel app frame" aria-label="Unbound command guide" role="group">
+          <div class="app__pane app__pane--list command-list" role="tablist" aria-orientation="vertical" aria-label="Workflow commands">
+            <button type="button" role="tab" id="cmd-run" aria-selected="true" aria-controls="pane-run"><span>Run</span><small>Play with hot reload</small></button>
+            <button type="button" role="tab" id="cmd-edit" aria-selected="false" aria-controls="pane-edit"><span>Edit</span><small>Work in the scene view</small></button>
+            <button type="button" role="tab" id="cmd-mcp" aria-selected="false" aria-controls="pane-mcp"><span>MCP</span><small>Connect an AI agent</small></button>
+            <button type="button" role="tab" id="cmd-test" aria-selected="false" aria-controls="pane-test"><span>Test</span><small>Run tests in CI</small></button>
+            <button type="button" role="tab" id="cmd-check" aria-selected="false" aria-controls="pane-check"><span>Check</span><small>Find compatibility gaps</small></button>
           </div>
-          <div role="tabpanel" id="pane-edit" aria-labelledby="cmd-edit" hidden>
-            <h3>Scene editing</h3>
-            <p>Select objects, adjust transforms with the gizmos and undo changes. Save the scene in Unity’s YAML format.</p>
-            <div class="snippet"><code>unbound edit -p .</code></div>
-            <p>Press F to frame a selection. Use W, E and R to move, rotate and scale. Save with Ctrl+S or Cmd+S.</p>
+          <div class="app__pane app__pane--open terminal">
+            <div class="terminal-top"><span aria-hidden="true">›_</span> Terminal <span class="terminal-path">~/projects/my-game</span></div>
+            <div role="tabpanel" id="pane-run" aria-labelledby="cmd-run">
+              <h3>Run your game</h3>
+              <p>Start in your project folder. Unbound opens the first scene in Build Settings and reloads C# scripts and assets as you edit them.</p>
+              <div class="snippet"><code>unbound run -p .</code></div>
+              <p>To start in a specific scene, pass its path from the project root.</p>
+              <div class="snippet"><code>unbound run -p . --scene Assets/Scenes/Level1.unity</code></div>
+            </div>
+            <div role="tabpanel" id="pane-edit" aria-labelledby="cmd-edit" hidden>
+              <h3>Scene editing</h3>
+              <p>Select objects, adjust transforms with the gizmos and undo changes. Save the scene in Unity’s YAML format.</p>
+              <div class="snippet"><code>unbound edit -p .</code></div>
+              <p>Press F to frame a selection. Use W, E and R to move, rotate and scale. Save with Ctrl+S or Cmd+S.</p>
+            </div>
+            <div role="tabpanel" id="pane-mcp" aria-labelledby="cmd-mcp" hidden>
+              <h3>A shared editing session</h3>
+              <p>Connect an MCP client to the editor. Your agent can inspect the selected object, edit prefabs and run tests in the same session.</p>
+              <div class="snippet"><code>unbound edit -p . --mcp-http 127.0.0.1:7842</code></div>
+              <p>For a client that starts its own process, use the stdio transport.</p>
+              <div class="snippet"><code>unbound edit -p . --headless --mcp-stdio</code></div>
+            </div>
+            <div role="tabpanel" id="pane-test" aria-labelledby="cmd-test" hidden>
+              <h3>Headless tests</h3>
+              <p>Run Unity Test Framework tests from a build agent. Unbound writes NUnit XML results for your CI pipeline.</p>
+              <div class="snippet"><code>unbound test -p .</code></div>
+              <p>To check how a scene starts, run the game for 300 frames without a window.</p>
+              <div class="snippet"><code>unbound run -p . --headless 300</code></div>
+            </div>
+            <div role="tabpanel" id="pane-check" aria-labelledby="cmd-check" hidden>
+              <h3>Project diagnostics</h3>
+              <p>Check for content the engine cannot read before you start a session.</p>
+              <div class="snippet"><code>unbound doctor -p .</code></div>
+              <p>Scan the Unity API calls in your code to find missing members and stubs.</p>
+              <div class="snippet"><code>unbound api-gaps -p .</code></div>
+            </div>
           </div>
-          <div role="tabpanel" id="pane-mcp" aria-labelledby="cmd-mcp" hidden>
-            <h3>A shared editing session</h3>
-            <p>Connect an MCP client to the editor. Your agent can inspect the selected object, edit prefabs and run tests in the same session.</p>
-            <div class="snippet"><code>unbound edit -p . --mcp-http 127.0.0.1:7842</code></div>
-            <p>For a client that starts its own process, use the stdio transport.</p>
-            <div class="snippet"><code>unbound edit -p . --headless --mcp-stdio</code></div>
+        </div>
+      </div>
+      <div id="gui-guide" class="workflow-view fill" role="tabpanel" aria-labelledby="mode-gui" hidden>
+        <p class="t-lead">Launch Unbound Hub with <code>unbound edit --hub</code>. Add a Unity project once, then open it from the Projects list.</p>
+        <div class="ui ui-panel app frame gallery" role="group" aria-label="Open a Unity project in Unbound Hub">
+          <div class="command-list steps" role="tablist" aria-label="Hub steps">
+            <button type="button" role="tab" id="step-pick" aria-selected="true" aria-controls="gui-pick"><span>Add from Disk</span><small>Choose the root folder containing Assets and ProjectSettings, then click Add Project.</small></button>
+            <button type="button" role="tab" id="step-open" aria-selected="false" aria-controls="gui-open"><span>Open</span><small>Check the Unity version beside the project and click Open to launch the editor.</small></button>
+            <button type="button" role="tab" id="step-play" aria-selected="false" aria-controls="gui-play"><span>Play</span><small>Press Play on the editor toolbar to run the scene in the Game view.</small></button>
           </div>
-          <div role="tabpanel" id="pane-test" aria-labelledby="cmd-test" hidden>
-            <h3>Headless tests</h3>
-            <p>Run Unity Test Framework tests from a build agent. Unbound writes NUnit XML results for your CI pipeline.</p>
-            <div class="snippet"><code>unbound test -p .</code></div>
-            <p>To check how a scene starts, run the game for 300 frames without a window.</p>
-            <div class="snippet"><code>unbound run -p . --headless 300</code></div>
+          <div class="capture" role="tabpanel" id="gui-pick" aria-labelledby="step-pick">
+            <p>Choose the project folder and click Add Project.</p>
+            <button type="button" class="zoom" aria-label="Enlarge screenshot" aria-haspopup="dialog">
+              <img src="media/hub-pick.webp" width="1000" height="580" alt="Add from Disk in Unbound Hub with the project folder selected" loading="lazy">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>
+            </button>
           </div>
-          <div role="tabpanel" id="pane-check" aria-labelledby="cmd-check" hidden>
-            <h3>Project diagnostics</h3>
-            <p>Check for content the engine cannot read before you start a session.</p>
-            <div class="snippet"><code>unbound doctor -p .</code></div>
-            <p>Scan the Unity API calls in your code to find missing members and stubs.</p>
-            <div class="snippet"><code>unbound api-gaps -p .</code></div>
+          <div class="capture" role="tabpanel" id="gui-open" aria-labelledby="step-open" hidden>
+            <p>Click Open next to the project in Unbound Hub.</p>
+            <button type="button" class="zoom" aria-label="Enlarge screenshot" aria-haspopup="dialog">
+              <img src="media/hub-open.webp" width="1000" height="580" alt="The Projects list showing Ridge, its Unity version and the Open button" loading="lazy">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>
+            </button>
+          </div>
+          <div class="capture" role="tabpanel" id="gui-play" aria-labelledby="step-play" hidden>
+            <p>Use the Play button on the editor toolbar.</p>
+            <button type="button" class="zoom" aria-label="Enlarge screenshot" aria-haspopup="dialog">
+              <img src="media/hub-play.webp" width="1460" height="850" alt="The Unbound Editor running the mountain scene in Game view" loading="lazy">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>
+            </button>
           </div>
         </div>
       </div>
@@ -152,7 +193,7 @@
           <h2 id="engine-title">Inside the engine</h2>
           <p class="t-lead">Your C# scripts call the Unity API on CoreCLR. Rust handles scene data and the player loop.</p>
           <ul class="rows">
-            <li><span class="rows__name">Rendering</span><p>wgpu targets Vulkan, OpenGL Core and Metal.</p></li>
+            <li><span class="rows__name">Rendering</span><p>wgpu targets Vulkan, Metal, DirectX 12 and OpenGL Core.</p></li>
             <li><span class="rows__name">Physics</span><p>PhysX runs 3D physics and Box2D runs 2D.</p></li>
             <li><span class="rows__name">Audio</span><p>A native mixer handles effects and 3D sound.</p></li>
           </ul>
@@ -177,13 +218,13 @@
       <h2 class="mo-la__type" id="install-title">Get Unbound</h2>
       <div class="grid setup">
         <div class="span-5 stack-5">
-          <p class="t-lead">On Linux x86_64 or macOS with Apple silicon, install the <a class="inline-link" href="https://dotnet.microsoft.com/en-us/download/dotnet/10.0">.NET 10 runtime</a> first.</p>
-          <p>Use OpenGL Core or Vulkan on Linux and Metal on macOS.</p>
-          <p>The installer links Unbound into <code>~/.local/bin</code>. Make sure that directory is on your PATH.</p>
+          <p class="t-lead">Install the <a class="inline-link" href="https://dotnet.microsoft.com/en-us/download/dotnet/10.0">.NET 10 runtime</a> on your machine.</p>
+          <p>Use the shell installer on Linux x86_64 or Apple silicon Macs. On Windows x86_64, extract the ZIP from Releases.</p>
+          <p>The shell installer links Unbound into <code>~/.local/bin</code>. Make sure that directory is on your PATH.</p>
           <a class="link" href="https://github.com/ShayperCool/unbound/releases/latest">Download a release archive</a>
         </div>
         <div class="span-6 start-7 install-steps">
-          <div><h3>Install Unbound</h3><div class="snippet"><code>curl -fsSL https://raw.githubusercontent.com/ShayperCool/unbound/main/install.sh | sh</code></div></div>
+          <div><h3>Install Unbound on Linux or macOS</h3><div class="snippet"><code>curl -fsSL https://raw.githubusercontent.com/ShayperCool/unbound/main/install.sh | sh</code></div></div>
           <div><h3>Run your project</h3><div class="snippet"><code>unbound run -p ~/projects/my-game</code></div></div>
           <p>Replace the path with your Unity project folder. <a class="inline-link" href="https://github.com/ShayperCool/unbound-showcase">Try the demo project</a></p>
         </div>
@@ -229,6 +270,10 @@
     </div>
   </div>
 </footer>
+<dialog id="viewer" aria-label="Unbound screenshot">
+  <form method="dialog"><button type="submit" class="close-viewer" aria-label="Close screenshot" autofocus>×</button></form>
+  <div class="viewport"><img alt=""></div>
+</dialog>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>

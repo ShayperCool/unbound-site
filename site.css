@@ -97,7 +97,7 @@ p code { white-space: normal; overflow-wrap: anywhere; }
 .scene input:focus-visible { outline: 3px solid white; outline-offset: -5px; }
 
 /* The two panes share a single frame. The terminal keeps commands selectable at every width. */
-#workflow .wrap { gap: var(--head-gap); }
+#workflow .wrap { gap: 20px; }
 #workflow .t-lead, .stack-5 p.t-lead { color: #b5c0d1; }
 .app.frame::before { content: none; }
 .ui.app { font: inherit; color: var(--ink); letter-spacing: inherit; }
@@ -174,7 +174,7 @@ main #engine { min-height: 100svh; padding-block: var(--padt) var(--padb); align
 @media (max-height: 800px) and (min-width: 640px) {
   .hero--centred { --hgap: 18px; --hpadb: 24px; }
   .hero--centred .hero__c { gap: 12px; }
-  #workflow .wrap { gap: 28px; }
+  #workflow .wrap { gap: 16px; }
   #workflow .app { min-height: 406px; }
   .command-list button { padding-block: 7px; }
   .terminal [role="tabpanel"]:not([hidden]) { gap: 12px; padding-block: 14px; }
@@ -208,7 +208,7 @@ main #engine { min-height: 100svh; padding-block: var(--padt) var(--padb); align
 @media (max-width: 639px) {
   .nav__logo { font-size: 21px; }
   .nav__logo img { height: 28px; }
-  .hero--centred { --hgap: 24px; --hpadb: 16px; }
+  .hero--centred { --hgap: 24px; --hpadb: 24px; }
   .hero--centred .hero__c { gap: 12px; }
   main > .hero--centred h1 { font-size: clamp(35px, 10vw, 52px); }
   .hero--centred .hero__lead { font-size: 17px; line-height: 1.42; max-width: 34ch; }
@@ -218,8 +218,8 @@ main #engine { min-height: 100svh; padding-block: var(--padt) var(--padb); align
   .scene-labels svg { width: 15px; height: 15px; }
   .hero--centred .btn-row { margin-top: 6px; }
   .hero--centred .btn { min-height: 46px; }
-  main > section.section, footer.closing { --padt: 84px; --padb: 36px; }
-  #workflow .wrap { gap: 28px; }
+  main > section.section, footer.closing { --padt: 84px; --padb: 48px; }
+  #workflow .wrap { gap: 16px; }
   main .grid { row-gap: 18px; }
   .command-list button { padding-block: 12px; font-size: 14px; }
   .terminal { --inset: 18px; }
@@ -228,7 +228,7 @@ main #engine { min-height: 100svh; padding-block: var(--padt) var(--padb); align
   .terminal-path { font-size: 11px; }
   .snippet { padding: 4px 4px 4px 12px; gap: 4px; min-height: 52px; }
   .snippet code { font-size: 13px; line-height: 1.5; }
-  .diagram { min-height: 296px; }
+  .diagram { min-height: 264px; }
   #engine .stack-5 > * + *, #compatibility .stack-5 > * + * { margin-top: 10px; }
   #engine li { padding-block: 6px; }
   #install-title { font-size: 14vw; }
@@ -246,6 +246,12 @@ main #engine { min-height: 100svh; padding-block: var(--padt) var(--padb); align
 .footer.closing { --muted: #aab6cc; background: var(--p-bg); }
 .footer .footer__col h3 { font-size: var(--t-small); color: var(--muted); }
 .footer .footer__legal { align-items: center; }
+@media (min-width: 1024px) {
+  .footer .footer__legal { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+  .footer__legal > :first-child { grid-column: span 4; }
+  .footer__legal > a { grid-column: span 2; justify-self: start; }
+  .footer__legal > :last-child { grid-column: span 6; text-align: right; }
+}
 #engine .diagram { border: 1px solid #283449; }
 #engine .dg-node--core img { border-radius: 4px; }
 #engine .dg-node--tile {
@@ -255,6 +261,7 @@ main #engine { min-height: 100svh; padding-block: var(--padt) var(--padb); align
 #engine .dg-node--tile .dg-cap__l { font-size: 11px; }
 #engine .dg { --dg-line: #435773; }
 #compatibility .link { transition: none; }
+#compatibility .link img { width: 25px; height: 25px; }
 @media (max-width: 639px) {
   .footer.closing .grid { row-gap: 22px; }
   .footer.closing .footer__col h3 { margin-bottom: 2px; }
@@ -263,4 +270,61 @@ main #engine { min-height: 100svh; padding-block: var(--padt) var(--padb); align
   .hero--centred .btn-row .btn--secondary { text-decoration: none; }
 
   #engine .rows p { font-size: 15px; }
+}
+
+/* Interface switch and the Hub walkthrough share the same space as the CLI. */
+.workflow-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.modes { display: flex; gap: 4px; padding: 4px; background: var(--surface); border: 1px solid #303d52; border-radius: var(--r-lg); }
+.modes button {
+  display: inline-flex; flex: 1; min-height: 44px; align-items: center; gap: 9px;
+  padding: 0 24px; justify-content: center; background: transparent; color: #bbc9de;
+  border: none; border-radius: var(--r-btn); font-size: 16px; font-weight: 550; cursor: pointer;
+}
+.modes button:hover { background: #273345; color: white; }
+.modes button[aria-selected="true"] { background: var(--action); color: var(--action-ink); }
+.modes svg, .zoom svg { width: 20px; height: 20px; stroke: currentColor; stroke-linejoin: round; stroke-linecap: round; stroke-width: 1.6; fill: none; }
+.workflow-view { display: flex; flex-direction: column; gap: 32px; }
+.workflow-view .app { flex: 1 0 auto; min-height: 0; }
+.steps { grid-template-rows: repeat(3,1fr); }
+.steps button { gap: 8px; }
+.capture { display: flex; flex-direction: column; background: #0d0f14; min-height: 0; }
+.capture > p { display: none; }
+.zoom {
+  flex: 1; min-height: 0; position: relative; background: transparent; border: 0; padding: 0;
+  width: 100%; color: white; cursor: zoom-in;
+}
+.zoom img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.zoom svg, .close-viewer {
+  position: absolute; right: 12px; top: 12px; width: 44px; height: 44px;
+  padding: 11px; border-radius: var(--r-md); color: white; background: #142338e8; border: 1px solid #57677f;
+}
+.zoom svg { top: auto; bottom: 12px; }
+.zoom:hover svg, .close-viewer:hover { color: var(--action-ink); background: var(--action); }
+.zoom:focus-visible { outline-offset: -4px; }
+body:has(#viewer[open]) { overflow: hidden; }
+#viewer { width: fit-content; padding: 0; background: #101116; color: white; border: 1px solid #364257; border-radius: var(--r-lg); }
+#viewer::backdrop { background: #03060be8; }
+#viewer .viewport { max-width: 94vw; max-height: 86svh; overflow: auto; }
+#viewer img { width: auto; max-width: 92vw; max-height: 84svh; object-fit: contain; }
+#viewer form { position: absolute; inset: 0 0 auto auto; z-index: 1; }
+.close-viewer { display: grid; place-content: center; font-size: 26px; cursor: pointer; }
+@media (min-width: 1024px) and (max-height: 800px) {
+  .workflow-view { gap: 20px; }
+  .workflow-view .t-lead { font-size: 17px; }
+}
+@media (max-width: 1023px) {
+  #workflow .workflow-view { flex-basis: auto; }
+  .steps { grid-template-rows: auto; grid-template-columns: 1.4fr 1fr 1fr; }
+  .capture > p { display: block; padding: 18px; color: #c9d6e9; background: #0e141f; }
+  .zoom { min-height: min(52vw, 460px); }
+}
+@media (max-width: 639px) {
+  .workflow-head { align-items: stretch; flex-direction: column; }
+  .workflow-view { gap: 20px; }
+  #workflow .t-lead { font-size: 16px; }
+  .modes button { font-size: 15px; }
+  .terminal [role="tabpanel"]:not([hidden]) { padding-block: 16px; gap: 12px; }
+  .zoom svg { right: 6px; bottom: 6px; width: 34px; height: 34px; padding: 7px; }
+  #viewer img { min-width: 800px; max-width: none; max-height: none; }
+  #viewer .viewport { max-height: 80svh; }
 }

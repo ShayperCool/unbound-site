@@ -46,21 +46,28 @@ for (const snippet of document.querySelectorAll('.snippet')) {
   snippet.append(button);
 }
 
-const tablist = document.querySelector('.command-list');
+const tablists = document.querySelectorAll('.command-list');
 const layout = matchMedia('(min-width: 1024px)');
 function alignTabs() {
-  tablist.setAttribute('aria-orientation', layout.matches ? 'vertical' : 'horizontal');
+  for (const list of tablists) list.setAttribute('aria-orientation', layout.matches ? 'vertical' : 'horizontal');
 }
 layout.addEventListener('change', alignTabs);
 alignTabs();
 
-// Highlight the section occupying most of the viewport, including after hash navigation.
-const navLinks = [...document.querySelectorAll('.nav__links a[href^="#"]')];
-const observer = new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    const link = navLinks.find(item => item.hash === '#' + entry.target.id);
-    if (entry.intersectionRatio >= 0.5) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  }
-}, { threshold: 0.5 });
-for (const link of navLinks) observer.observe(document.querySelector(link.hash));
+// The viewport scrolls at the original resolution on small screens.
+const viewer = document.getElementById('viewer');
+const viewport = viewer.querySelector('.viewport');
+const expanded = viewer.querySelector('img');
+for (const button of document.querySelectorAll('.zoom')) {
+  button.addEventListener('click', () => {
+    const image = button.querySelector('img');
+    expanded.src = image.src;
+    expanded.alt = image.alt;
+    viewer.showModal();
+    viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;
+    viewport.scrollTop = 0;
+  });
+}
+viewer.addEventListener('click', event => {
+  if (event.target === viewer) viewer.close();
+});
