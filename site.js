@@ -1,13 +1,30 @@
-const scene = document.querySelector('.scene');
-if (scene) {
-  const slider = scene.querySelector('input');
-  function updateView() {
-    scene.style.setProperty('--split', slider.value + '%');
-    slider.setAttribute('aria-valuetext', slider.value + '% wireframe, ' + (100 - slider.value) + '% shaded');
-  }
-  slider.addEventListener('input', updateView);
-  updateView();
+// Defer the entire recording until the visitor asks to play it.
+const showcase = document.querySelector('.showcase');
+const film = document.getElementById('film');
+const video = film.querySelector('video');
+const playbackError = film.querySelector('p');
+
+function showDownload() {
+  video.hidden = true;
+  playbackError.hidden = false;
+  playbackError.querySelector('a').focus();
 }
+
+showcase.addEventListener('click', event => {
+  if (!film.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  video.hidden = false;
+  playbackError.hidden = true;
+  film.showModal();
+  if (!video.src || video.error) video.src = showcase.href;
+  video.play().catch(error => {
+    // With autoplay restricted, keep native controls available for a second tap.
+    if (film.open && error.name !== 'NotAllowedError' && error.name !== 'AbortError') showDownload();
+  });
+});
+video.addEventListener('error', () => { if (film.open) showDownload(); });
+film.addEventListener('close', () => video.pause());
+film.addEventListener('click', event => { if (event.target === film) film.close(); });
 
 async function copyCommand(code) {
   try {

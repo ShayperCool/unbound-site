@@ -28,9 +28,9 @@
 [data-icon="github"] { filter: brightness(0) invert(1); }
 .inline-link { color: var(--p-action); text-decoration: underline; text-underline-offset: 3px; }
 .inline-link:hover { color: white; }
-.nav .nav__link[aria-current] { color: var(--p-accent); }
 .nav__logo { font-weight: 620; letter-spacing: -.045em; font-size: 24px; }
-.nav__logo img { height: 32px; border-radius: var(--r-md); box-shadow: 0 0 0 1px #ffffff2b; }
+.github-mark { display: inline-block; width: 19px; height: 19px; background: url("assets/icons/github.svg") center / contain no-repeat; filter: brightness(0) invert(1); }
+.brand-mark { height: 32px; aspect-ratio: 1; background: url("icon.svg") center / contain no-repeat; border-radius: var(--r-md); box-shadow: 0 0 0 1px #ffffff2b; }
 .nav__actions .nav__link { display: inline-flex; gap: 7px; }
 .nav__link span { margin-left: 4px; }
 .btn { gap: 10px; }
@@ -40,7 +40,7 @@ code, .terminal-path { font-family: var(--font-mono); font-size: .88em; }
 p code { white-space: normal; overflow-wrap: anywhere; }
 #top, main > section { scroll-margin-top: 0; }
 
-/* The native range keeps touch, keyboard navigation and screen reader controls together. */
+/* Showcase cover and video player. */
 .hero--centred { --g-kp: .31; --hpadb: 36px; --hgap: clamp(24px, 5svh, 64px); }
 .hero--centred .hero__c { max-width: 100%; }
 .hero--centred h1 { max-width: 100%; font-size: clamp(42px, 5.6vw, 82px); font-weight: 550; letter-spacing: -.045em; }
@@ -64,37 +64,43 @@ p code { white-space: normal; overflow-wrap: anywhere; }
   margin-top: clamp(24px, 4.5svh, 56px);
   mask-image: none; background: #10203a;
 }
-.scene, .scene picture, .scene input, .scene img, #showreel video {
-  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+.showcase, .showcase picture, .showcase img, .showcase::after {
+  position: absolute; inset: 0; width: 100%; height: 100%;
 }
-#showreel video { object-fit: contain; background: #101524; }
-.scene { user-select: none; }
-.scene img { object-fit: cover; object-position: 50% 14%; }
-.mesh { clip-path: inset(0 calc(100% - var(--split)) 0 0); }
-.scene-labels {
-  position: absolute; inset: 20px 20px auto; display: flex; justify-content: space-between;
-  color: white; font: 500 13px/1 var(--font-mono);
+.showcase { display: grid; place-items: center; cursor: pointer; color: white; }
+.showcase img { object-fit: cover; object-position: center 14%; }
+.showcase::after {
+  content: ""; pointer-events: none;
+  background: linear-gradient(transparent 47%, rgb(4 10 25 / .12) 68%, rgb(4 10 25 / .79));
 }
-.scene-labels span {
-  display: inline-flex; gap: 7px; align-items: center; padding: 9px 12px;
-  background: rgb(10 29 77 / .69); border-radius: var(--r-sm); backdrop-filter: blur(8px);
+.showcase:focus-visible { outline: 3px solid white; outline-offset: -5px; }
+.play, .film-title, .runtime { z-index: 1; }
+.play {
+  width: clamp(66px, 6vw, 86px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
+  background: #fff; color: #0a1630; box-shadow: 0 4px 30px #04153455, 0 0 0 8px #ffffff32;
+  transition: box-shadow .2s, color .2s;
 }
-.scene svg, .copy svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.45; stroke-linejoin: round; stroke-linecap: round; }
-.divider {
-  position: absolute; inset: 0; display: flex; align-items: center;
-  background: linear-gradient(white,white) var(--split) 0 / 2px 100% no-repeat;
+.play svg { width: 39%; height: 39%; fill: currentColor; }
+.showcase:is(:hover,:focus-visible) .play {
+  color: #1250ac; box-shadow: 0 4px 36px #04153470, 0 0 0 13px #ffffff46;
 }
-.divider span {
-  position: absolute; left: clamp(26px, var(--split), 100% - 26px); transform: translateX(-50%);
-  width: 46px; height: 46px; border-radius: 50%; background: white; color: #15284b;
-  display: grid; place-items: center; box-shadow: 0 2px 18px #10255750;
+.film-title, .runtime { position: absolute; bottom: clamp(18px, 2.1vw, 32px); line-height: 28px; }
+.film-title { left: clamp(16px, 2.5vw, 36px); font-size: clamp(17px, 1.8vw, 26px); font-weight: 540; letter-spacing: -.025em; }
+.runtime { right: clamp(16px, 2.5vw, 36px); padding: 0 9px; font-size: 14px; font-family: var(--font-mono); border-radius: 4px; background: #081125ba; }
+.copy svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.45; stroke-linejoin: round; stroke-linecap: round; }
+#film {
+  padding: 0; border: none; color: white; background: transparent; max-width: 100vw; max-height: 100dvh;
+  width: min(96vw, 1640px, calc((100dvh - 120px) * 16 / 9));
 }
-.divider svg { width: 27px; height: 27px; stroke-width: 1.8; }
-.scene input { cursor: ew-resize; appearance: none; background: transparent; border: 0; margin: 0; padding: 0; touch-action: pan-y; }
-.scene input::-webkit-slider-thumb { appearance: none; width: 1px; height: 1px; background: transparent; }
-.scene input::-moz-range-thumb { width: 1px; background: transparent; border: 0; }
-.scene:is(:hover,:focus-within) .divider span { color: var(--p-accent); box-shadow: 0 0 0 5px #fff5, 0 2px 18px #10255750; }
-.scene input:focus-visible { outline: 3px solid white; outline-offset: -5px; }
+#film form { display: flex; justify-content: flex-end; margin: 0 0 8px; }
+#film .close-viewer { position: static; }
+#film video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; background: black; border-radius: var(--r-md); }
+#film p { padding: 16px; text-align: center; }
+#film::backdrop { background: #01030af5; }
+@media (max-width: 380px) {
+  .film-title { font-size: 16px; left: 12px; }
+  .runtime { font-size: 12px; right: 12px; }
+}
 
 /* The two panes share a single frame. The terminal keeps commands selectable at every width. */
 #workflow .wrap { gap: 20px; }
@@ -207,15 +213,12 @@ main #engine { min-height: 100svh; padding-block: var(--padt) var(--padb); align
 }
 @media (max-width: 639px) {
   .nav__logo { font-size: 21px; }
-  .nav__logo img { height: 28px; }
+  .brand-mark { height: 28px; }
   .hero--centred { --hgap: 24px; --hpadb: 24px; }
   .hero--centred .hero__c { gap: 12px; }
   main > .hero--centred h1 { font-size: clamp(35px, 10vw, 52px); }
   .hero--centred .hero__lead { font-size: 17px; line-height: 1.42; max-width: 34ch; }
   .hero--centred .hero__window { margin-top: 26px; min-height: 205px; }
-  .scene-labels { inset: 12px 12px auto; font-size: 11px; }
-  .scene-labels span { padding: 7px; gap: 5px; }
-  .scene-labels svg { width: 15px; height: 15px; }
   .hero--centred .btn-row { margin-top: 6px; }
   .hero--centred .btn { min-height: 46px; }
   main > section.section, footer.closing { --padt: 84px; --padb: 48px; }
@@ -240,7 +243,7 @@ main #engine { min-height: 100svh; padding-block: var(--padt) var(--padb); align
   .terminal-top .terminal-path { display: none; }
   .terminal { --inset: 12px; }
   .nav__logo { font-size: 18px; gap: 5px; }
-  .nav__logo img { height: 25px; }
+  .brand-mark { height: 25px; }
 }
 
 .footer.closing { --muted: #aab6cc; background: var(--p-bg); }
@@ -301,7 +304,7 @@ main #engine { min-height: 100svh; padding-block: var(--padt) var(--padb); align
 .zoom svg { top: auto; bottom: 12px; }
 .zoom:hover svg, .close-viewer:hover { color: var(--action-ink); background: var(--action); }
 .zoom:focus-visible { outline-offset: -4px; }
-body:has(#viewer[open]) { overflow: hidden; }
+body:has(dialog[open]) { overflow: hidden; }
 #viewer { width: fit-content; padding: 0; background: #101116; color: white; border: 1px solid #364257; border-radius: var(--r-lg); }
 #viewer::backdrop { background: #03060be8; }
 #viewer .viewport { max-width: 94vw; max-height: 86svh; overflow: auto; }

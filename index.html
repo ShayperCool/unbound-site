@@ -40,7 +40,7 @@
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top"><img src="icon.svg" width="32" height="32" alt="">Unbound</a>
+    <a class="nav__logo" href="#top"><span class="brand-mark" aria-hidden="true"></span>Unbound</a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="#workflow">Workflow</a></div>
       <div class="nav__item"><a class="nav__link" href="#engine">Engine</a></div>
@@ -48,7 +48,7 @@
       <div class="nav__item"><a class="nav__link" href="https://github.com/ShayperCool/unbound#use">Docs <span aria-hidden="true">↗</span></a></div>
     </nav>
     <div class="nav__actions">
-      <a class="nav__link" href="https://github.com/ShayperCool/unbound"><img data-icon="github" src="assets/icons/github.svg" width="19" height="19" alt="">GitHub</a>
+      <a class="nav__link" href="https://github.com/ShayperCool/unbound"><span class="github-mark" aria-hidden="true"></span>GitHub</a>
       <a class="btn btn--primary" href="#install">Get Unbound</a>
     </div>
     <button class="nav__toggle" type="button" aria-label="Menu" aria-expanded="false">
@@ -60,32 +60,24 @@
   <section class="hero hero--centred bg-topglow" data-enter aria-labelledby="intro">
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
-        <a class="release" href="https://github.com/ShayperCool/unbound/releases/latest"><span>MIT</span> Latest release <span aria-hidden="true">→</span></a>
+        <a class="release" href="https://github.com/ShayperCool/unbound/releases/latest"><span>MIT License</span> Latest release <span aria-hidden="true">→</span></a>
         <h1 id="intro">A game engine for Unity projects</h1>
         <p class="hero__lead">Unbound is an open-source runtime for Unity 6. Play your game from source without opening the Editor or building a player.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="#install">Get Unbound</a>
-          <a class="btn btn--secondary" href="https://github.com/ShayperCool/unbound"><img data-icon="github" src="assets/icons/github.svg" width="19" height="19" alt="">View on GitHub</a>
+          <a class="btn btn--secondary" href="https://github.com/ShayperCool/unbound"><span class="github-mark" aria-hidden="true"></span>View on GitHub</a>
         </div>
       </div>
-      <!-- Both render passes below were captured in Unbound. The optional comparison film uses this slot. -->
       <div class="hero__window" id="showreel">
-        <div class="scene" style="--split: 45%">
+        <a class="showcase" href="media/unbound-unity-skybell.mp4" aria-label="Watch One scene, two editors. Unity to Unbound and back, 1 minute 20 seconds" aria-haspopup="dialog">
           <picture>
-            <source media="(max-width: 720px)" srcset="media/ice-small.webp">
-            <img src="media/ice.webp" alt="Snow-covered peaks rendered in Unbound" width="2000" height="800" fetchpriority="high">
+            <source media="(max-width: 720px)" srcset="media/showcase-small.webp">
+            <img src="media/showcase.webp" width="2040" height="816" fetchpriority="high" alt="A mountain range rendered in Unbound, from wireframe to shaded terrain">
           </picture>
-          <picture class="mesh">
-            <source media="(max-width: 720px)" srcset="media/wire-small.webp">
-            <img src="media/wire.webp" alt="A triangular wireframe of the same mountain range" width="2000" height="800" fetchpriority="high">
-          </picture>
-          <div class="scene-labels" id="render-modes">
-            <span><svg viewBox="0 0 20 20"><path d="M10 1 18 5.5V15L10 19 2 15V5.5L10 1ZM2 5.5 10 10 18 5.5M10 10V19M2 15l8-14 8 14"/></svg>Wireframe</span>
-            <span><svg viewBox="0 0 20 20"><path d="M10 1 18 5.5V15L10 19 2 15V5.5L10 1ZM2 5.5 10 10 18 5.5M10 10V19"/><path fill="currentColor" d="m2 5.5 8 4.5v9l-8-4Z"/></svg>Shaded</span>
-          </div>
-          <div class="divider" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></svg></span></div>
-          <input type="range" value="45" min="0" max="100" aria-labelledby="render-modes" aria-valuetext="45% wireframe">
-        </div>
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M10 5.7a1.7 1.7 0 0 1 2.6-1.4L29 14.6a1.7 1.7 0 0 1 0 2.8L12.6 27.7a1.7 1.7 0 0 1-2.6-1.4z"/></svg></span>
+          <span class="film-title">One scene. Two editors.</span>
+          <span class="runtime">1:20</span>
+        </a>
       </div>
     </div></div>
   </section>
@@ -95,15 +87,15 @@
       <div class="workflow-head">
         <h2 id="workflow-title">Unity project workflow</h2>
         <div class="modes" role="tablist" aria-label="Choose an interface">
-          <button type="button" role="tab" id="mode-cli" aria-selected="true" aria-controls="cli-guide">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 5 5 5-5 5m7 0h7"/></svg>CLI
-          </button>
-          <button type="button" role="tab" id="mode-gui" aria-selected="false" aria-controls="gui-guide">
+          <button type="button" role="tab" id="mode-gui" aria-selected="true" aria-controls="gui-guide">
             <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M2 7h16M7 7v10"/></svg>GUI
+          </button>
+          <button type="button" role="tab" id="mode-cli" aria-selected="false" aria-controls="cli-guide">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 5 5 5-5 5m7 0h7"/></svg>CLI
           </button>
         </div>
       </div>
-      <div id="cli-guide" class="workflow-view fill" role="tabpanel" aria-labelledby="mode-cli">
+      <div id="cli-guide" class="workflow-view fill" role="tabpanel" aria-labelledby="mode-cli" hidden>
         <p class="t-lead">Run these commands from your project folder. Unbound reads Unity scenes, prefabs, packages and C# scripts.</p>
         <div class="ui ui-panel app frame" aria-label="Unbound command guide" role="group">
           <div class="app__pane app__pane--list command-list" role="tablist" aria-orientation="vertical" aria-label="Workflow commands">
@@ -152,7 +144,7 @@
           </div>
         </div>
       </div>
-      <div id="gui-guide" class="workflow-view fill" role="tabpanel" aria-labelledby="mode-gui" hidden>
+      <div id="gui-guide" class="workflow-view fill" role="tabpanel" aria-labelledby="mode-gui">
         <p class="t-lead">Launch Unbound Hub with <code>unbound edit --hub</code>. Add a Unity project once, then open it from the Projects list.</p>
         <div class="ui ui-panel app frame gallery" role="group" aria-label="Open a Unity project in Unbound Hub">
           <div class="command-list steps" role="tablist" aria-label="Hub steps">
@@ -219,8 +211,8 @@
       <div class="grid setup">
         <div class="span-5 stack-5">
           <p class="t-lead">Install the <a class="inline-link" href="https://dotnet.microsoft.com/en-us/download/dotnet/10.0">.NET 10 runtime</a> on your machine.</p>
-          <p>Use the shell installer on Linux x86_64 or Apple silicon Macs. On Windows x86_64, extract the ZIP from Releases.</p>
-          <p>The shell installer links Unbound into <code>~/.local/bin</code>. Make sure that directory is on your PATH.</p>
+          <p>Use the shell installer on Linux x86_64 or Apple silicon Macs. On Windows x86_64, extract the release ZIP.</p>
+          <p>Add <code>~/.local/bin</code> to your PATH after running the installer.</p>
           <a class="link" href="https://github.com/ShayperCool/unbound/releases/latest">Download a release archive</a>
         </div>
         <div class="span-6 start-7 install-steps">
@@ -237,7 +229,7 @@
       <div class="span-5 stack-5">
         <h2 id="support">Unity compatibility FAQ</h2>
         <p class="t-lead">Unbound targets Unity 6.0 and uses 6000.0.71f1 as its reference. Some editor APIs are still stubs.</p>
-        <a class="link" href="https://github.com/ShayperCool/unbound/blob/main/docs/COMPATIBILITY_GAPS.md"><img data-icon="github" width="24" height="24" src="assets/icons/github.svg" alt="">See known gaps on GitHub</a>
+        <a class="link" href="https://github.com/ShayperCool/unbound/blob/main/docs/COMPATIBILITY_GAPS.md"><img loading="lazy" data-icon="github" width="24" height="24" src="assets/icons/github.svg" alt="">See known gaps on GitHub</a>
       </div>
       <div class="faq span-6 start-7">
         <div class="faq__item"><h3>Do I need the Unity Editor installed?</h3><p>No. Unbound uses files from a Hub installation or asks to download a Unity archive once. Allow several GB. Unity’s terms apply.</p></div>
@@ -260,7 +252,7 @@
     </div>
     <div class="closing__links">
       <div class="grid">
-        <div class="span-4"><a class="nav__logo" href="#top"><img src="icon.svg" width="32" height="32" alt="">Unbound</a></div>
+        <div class="span-4"><a class="nav__logo" href="#top"><span class="brand-mark" aria-hidden="true"></span>Unbound</a></div>
         <div class="span-2 footer__col"><h3>Engine</h3><ul><li><a href="#workflow">Workflow</a></li><li><a href="#compatibility">Compatibility</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Developers</h3><ul><li><a href="https://github.com/ShayperCool/unbound#use">Docs</a></li><li><a href="https://github.com/ShayperCool/unbound#interactive-edit-mode--mcp-setup">MCP setup</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Project</h3><ul><li><a href="https://github.com/ShayperCool/unbound">GitHub</a></li><li><a href="https://github.com/ShayperCool/unbound/issues">Issues</a></li></ul></div>
@@ -270,6 +262,11 @@
     </div>
   </div>
 </footer>
+<dialog id="film" aria-label="One scene. Two editors.">
+  <form method="dialog"><button type="submit" class="close-viewer" aria-label="Close video" autofocus>×</button></form>
+  <video controls playsinline preload="none" width="1920" height="1080" aria-label="Opening, editing and playing one project in Unity and Unbound"></video>
+  <p hidden>Playback failed. <a class="inline-link" href="media/unbound-unity-skybell.mp4" download>Download the MP4</a></p>
+</dialog>
 <dialog id="viewer" aria-label="Unbound screenshot">
   <form method="dialog"><button type="submit" class="close-viewer" aria-label="Close screenshot" autofocus>×</button></form>
   <div class="viewport"><img alt=""></div>
