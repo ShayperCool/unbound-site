@@ -4,7 +4,7 @@
 
 The Unity Editor can stay closed. Unbound needs .NET 10 and files from the matching Unity installation or archive. Unity’s terms apply to those files. Check compatibility before editing a project. Opening a project can generate missing .meta files and a package lock.
 
-Unbound v6.0.2 targets the 6000.0 release family. The reference editor is 6000.0.71f1. Built-in rendering and URP 17 are supported. HDRP and parts of the Editor API are unsupported. The presence of a reference capture does not establish a passing test.
+Unbound v6.0.2 targets the 6000.0 release family. The reference editor is 6000.0.71f1. Built-in rendering and URP 17 are supported. Support for HDRP is not planned. Some UnityEditor APIs are stubs. Unbound imports FBX, OBJ and Collada (.dae) models directly and .blend files through Blender. The presence of a reference capture does not establish a passing test.
 
 ## Guides
 

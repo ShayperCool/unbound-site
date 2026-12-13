@@ -73,7 +73,7 @@
 #features td:last-child { padding-right: 0; }
 #features [data-status] { white-space: nowrap; font-size: 15px; font-weight: 500; }
 [data-status="Supported"] { color: #80d9be; }
-[data-status="Partial"] { color: #ffcc8f; }
+[data-status="Not planned"] { color: #b3bfd3; }
 [data-status="Unsupported"] { color: #ff9caa; }
 
 @media (min-width: 1024px) and (max-width: 1250px) {

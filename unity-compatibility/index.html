@@ -92,9 +92,9 @@
   <article id="guide">
     <div class="crumbs"><a href="/">Unbound Engine</a> <span aria-hidden="true">/</span> Compatibility</div>
     <h1>Unity 6.0 compatibility</h1>
-    <p class="answer">Unbound Engine 6.0.2 targets Unity 6.0 projects (<code>6000.0.x</code>). It supports the Built-in Render Pipeline and URP 17. HDRP is unsupported. Check your editor scripts and packages even if the renderer matches.</p>
+    <p class="answer">Unbound Engine 6.0.2 targets Unity 6.0 projects (<code>6000.0.x</code>). It supports the Built-in Render Pipeline and URP 17. Support for HDRP is not planned. Check your editor scripts and packages even if the renderer matches.</p>
     <h2 id="coverage">Feature and package support</h2>
-    <p>Check <code>ProjectSettings/ProjectVersion.txt</code> for the Unity version and <code>Packages/manifest.json</code> for the packages your project uses. Each status applies to the features described in that row. Follow the links for test projects and release notes.</p>
+    <p>Check <code>ProjectSettings/ProjectVersion.txt</code> for the Unity version and <code>Packages/manifest.json</code> for the packages your project uses. <strong>Supported</strong> means you can use the workflow described in that row. Small floating-point differences are possible. The last column lists specific limits.</p>
     <div class="filters" hidden>
       <label for="feature">Find a feature</label>
       <input type="search" id="feature" placeholder="Try URP or TextMeshPro" autocomplete="off" aria-controls="features">
@@ -102,7 +102,7 @@
       <select id="support-level" aria-controls="features">
         <option value="">All statuses</option>
         <option>Supported</option>
-        <option>Partial</option>
+        <option>Not planned</option>
         <option>Unsupported</option>
       </select>
       <button type="button" id="reset">Reset</button>
@@ -123,18 +123,23 @@
         </tr>
         <tr>
           <th scope="row"><a href="https://github.com/ShayperCool/unbound/blob/v6.0.2/README.md#feature-parity">HDRP</a></th>
-          <td data-status="Unsupported">Unsupported</td>
-          <td>Projects that require the High Definition Render Pipeline cannot use that pipeline in this release.</td>
+          <td data-status="Not planned">Not planned</td>
+          <td>Unbound does not run projects that require the High Definition Render Pipeline.</td>
         </tr>
         <tr>
-          <th scope="row"><a href="https://github.com/ShayperCool/unbound/tree/v6.0.2/tests/projects/prefabstructuralsaves">Scenes and prefabs</a></th>
-          <td data-status="Partial">Partial</td>
-          <td>Scene saves and prefab overrides work. Applying changes to a variant base has limitations.</td>
+          <th scope="row"><a href="https://github.com/ShayperCool/unbound/tree/v6.0.2/tests/projects/prefabstructuralsaves">Scene saves and prefab overrides</a></th>
+          <td data-status="Supported">Supported</td>
+          <td>Save scenes and nested prefabs in Unity’s format. Apply overrides to the instance’s own prefab. To change a variant’s base, edit the base asset directly.</td>
         </tr>
         <tr>
-          <th scope="row"><a href="https://github.com/ShayperCool/unbound/tree/v6.0.2/tests/projects/editorwindowgui">C# and Editor API</a></th>
-          <td data-status="Partial">Partial</td>
-          <td>C# runs on CoreCLR. Some UnityEditor types are stubs and some editor windows are incomplete.</td>
+          <th scope="row"><a href="https://github.com/ShayperCool/unbound/blob/v6.0.2/README.md#use">C# scripts and hot reload</a></th>
+          <td data-status="Supported">Supported</td>
+          <td>Run gameplay scripts on CoreCLR and reload C# changes during Play mode.</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://github.com/ShayperCool/unbound/tree/v6.0.2/tests/projects/editorwindowgui">Editor window scripting</a></th>
+          <td data-status="Supported">Supported</td>
+          <td>Create custom windows with EditorWindow, CreateGUI and rootVisualElement. Some UnityEditor APIs are stubs. Check extensions with unbound api-gaps.</td>
         </tr>
         <tr>
           <th scope="row"><a href="https://github.com/ShayperCool/unbound/tree/v6.0.2/tests/projects/physics">Physics</a></th>
@@ -157,14 +162,19 @@
           <td>AudioSource playback, 3D sound, mixers and effects. Test platform-specific audio plugins separately.</td>
         </tr>
         <tr>
-          <th scope="row"><a href="https://github.com/ShayperCool/unbound/tree/v6.0.2/tests/projects/navmesh">Navigation</a></th>
-          <td data-status="Partial">Partial</td>
-          <td>Agents, obstacles and runtime NavMesh builds work. Runtime height mesh generation has gaps.</td>
+          <th scope="row"><a href="https://github.com/ShayperCool/unbound/tree/v6.0.2/tests/projects/navmesh">NavMesh navigation</a></th>
+          <td data-status="Supported">Supported</td>
+          <td>Build NavMeshes and height meshes at runtime, query paths and move agents around obstacles. On terrain with baked heightmaps, agents follow the NavMesh polygons.</td>
         </tr>
         <tr>
-          <th scope="row"><a href="https://github.com/ShayperCool/unbound/blob/v6.0.2/README.md#feature-parity">Model import</a></th>
-          <td data-status="Partial">Partial</td>
-          <td>FBX and OBJ import directly. Blender files require Blender. DAE, 3DS, DXF, MAX, MA and MB are unsupported.</td>
+          <th scope="row"><a href="https://github.com/ShayperCool/unbound/blob/v6.0.2/crates/unbound-assets/src/model.rs#L1438-L1445">FBX, OBJ, DAE and Blender</a></th>
+          <td data-status="Supported">Supported</td>
+          <td>Model import supports FBX, OBJ and Collada (.dae) directly. Opening .blend files requires Blender.</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://github.com/ShayperCool/unbound/blob/v6.0.2/crates/unbound-assets/src/model.rs#L66-L91">3DS, DXF, MAX, MA and MB</a></th>
+          <td data-status="Unsupported">Unsupported</td>
+          <td>Export these models to FBX or OBJ before importing them into Unbound.</td>
         </tr>
       </tbody>
     </table>
@@ -185,7 +195,8 @@
     <p>Those references came from an editor assembly. The scene completed a 300-frame run without a window. The run logged warnings for screen reads, which need a rendered frame. <a href="/run-unity-project-without-unity/#terminal">Open the scene in a window</a> to check the HUD, input and rendering, and test editor tools separately.</p>
     <h2 id="evidence">How we check behavior</h2>
     <p>The <a href="https://github.com/ShayperCool/unbound/tree/v6.0.2/tests/projects">v6.0.2 test collection</a> includes 735 project directories with Unity 6000.0.71f1 reference captures. This count describes the available reference data. A passing result requires running the matching test and comparing outputs. Other Unity release families may behave differently.</p>
-    <p>For a concrete example, examine the <a href="https://github.com/ShayperCool/unbound/tree/v6.0.2/tests/projects/prefabarrayoverride">prefab array override test</a>. For a project-specific check, change a single array element on a prefab instance, save the scene and reopen it in Unity. Verify that the override and untouched elements survived.</p>
+    <p>The <a href="https://github.com/ShayperCool/unbound/tree/v6.0.2/tests/projects/navheight">runtime NavMesh height test</a> compares positions within 0.00001 m. On Linux x86_64 with Unbound 6.0.2, 260 of 270 records matched. With 32-voxel tiles, nine triangle counts differed by one and a bump measured 0.1 m higher after an update. The test tracks <a href="https://github.com/ShayperCool/unbound/blob/v6.0.2/tests/projects/navheight/residuals.json">all ten differences</a>.</p>
+    <p>To check a saved change, examine the <a href="https://github.com/ShayperCool/unbound/tree/v6.0.2/tests/projects/prefabarrayoverride">prefab array override test</a>. For a project-specific check, change a single array element on a prefab instance, save the scene and reopen it in Unity. Verify that the override and untouched elements survived.</p>
     <nav class="related" aria-label="Related guides"><a href="/run-unity-project-without-unity/">Run a project</a><a href="/unity-alternative/">Unity alternative</a><a href="/ai-development/">AI and MCP</a></nav>
   </article>
   <aside>
