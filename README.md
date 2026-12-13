@@ -31,7 +31,7 @@ The same scene opens in Unity, runs in Unbound, then reopens in Unity.
 The local MP4 is a 1920×1080 H.264 export at 30 fps with the original AAC audio.
 Its metadata is at the start of the file so playback can begin during the download.
 
-The browser initially loads a responsive WebP cover rendered in Unbound.
+The browser initially loads a responsive WebP cover showing the project in the Unbound Editor.
 On a click, `site.js` attaches the video source, opens the native dialog and starts playback.
 Closing the dialog pauses the film. A playback error offers a download.
 With scripts disabled, the cover links directly to the MP4.
@@ -50,7 +50,7 @@ Both views preserve the active step when switching tabs within the page.
 ## Credits
 
 * Site code and original terrain renders under the [MIT license](LICENSE). Unbound icon from the engine repository.
-* The Unbound project owner supplied the showcase recording. The site code license does not grant rights to third-party material shown in the recording.
+* The Unbound project owner supplied the showcase recording and editor screenshot. The site code license does not grant rights to third-party material shown in the recording.
 * Frontend components from [taste-skill](https://github.com/Leonxlnx/taste-skill) under [MIT](assets/LICENSE).
 * [Host Grotesk](fonts/hostgrotesk-OFL.txt) and [JetBrains Mono](fonts/jetbrainsmono-OFL.txt) under the SIL Open Font License.
 * [Icon sources](assets/icons/icons-credits.json) and [Lucide license](assets/icons/LUCIDE-LICENSE). GitHub retains its trademark.
