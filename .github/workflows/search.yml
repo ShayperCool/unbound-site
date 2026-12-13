@@ -1,0 +1,29 @@
+name: Check site and notify IndexNow
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate pages and compatibility data
+        run: |
+          python3 tools/compatibility.py --check
+          python3 tools/check_site.py
+      - name: Notify IndexNow after publication
+        if: github.repository == 'ShayperCool/unbound-site' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: python3 tools/indexnow.py --before "$BEFORE" --submit

@@ -1,0 +1,25 @@
+# Unbound Engine
+
+> Unbound is an independent, MIT-licensed game engine and editor for existing Unity 6.0 projects. It reads scenes, prefabs, packages, metadata and C# source directly. Its Rust runtime hosts C# on CoreCLR.
+
+The Unity Editor can stay closed. Unbound needs .NET 10 and files from the matching Unity installation or archive. Unity’s terms apply to those files. Check compatibility before editing a project. Opening a project can generate missing .meta files and a package lock.
+
+Unbound v6.0.2 targets the 6000.0 release family. The reference editor is 6000.0.71f1. Built-in rendering and URP 17 are supported. HDRP and parts of the Editor API are unsupported. The presence of a reference capture does not establish a passing test.
+
+## Guides
+
+- [Unbound Engine](https://unboundengine.dev/): Installation for Linux x86_64, Windows x86_64 and Apple silicon Macs, editor workflow and sample video.
+- [Run a Unity project without the Unity Editor](https://unboundengine.dev/run-unity-project-without-unity/): Prerequisites, Hub, CLI, scene selection and reopening a saved change in Unity.
+- [Unity API and package compatibility](https://unboundengine.dev/unity-compatibility/): Feature status, known gaps, project diagnostics and a worked example.
+- [Compatibility JSON](https://unboundengine.dev/compatibility.json): Versioned feature scope and sources.
+- [Open-source Unity alternative](https://unboundengine.dev/unity-alternative/): Project files, dependencies and how to evaluate a representative scene.
+- [AI development with MCP](https://unboundengine.dev/ai-development/): Authenticated local HTTP and stdio setup, inspection, editing and troubleshooting.
+
+## Source and references
+
+- [Repository and CLI](https://github.com/ShayperCool/unbound): Source code, build instructions, licensing and command reference.
+- [Release downloads](https://github.com/ShayperCool/unbound/releases/latest): Platform archives and checksums.
+- [Skybell](https://github.com/ShayperCool/unbound-showcase): An open-source sample project for both editors.
+- [MCP tools](https://github.com/ShayperCool/unbound/blob/v6.0.2/docs/EDIT_MCP.md): Tools and editor operations.
+- [Project diagnostics](https://github.com/ShayperCool/unbound/blob/v6.0.2/docs/DOCTOR.md): How to interpret serialized field coverage and incomplete scans.
+- [Compatibility gaps](https://github.com/ShayperCool/unbound/blob/v6.0.2/docs/COMPATIBILITY_GAPS.md): Detailed limits of measured behavior.
