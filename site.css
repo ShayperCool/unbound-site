@@ -1,5 +1,7 @@
 :root {
   color-scheme: dark;
+  --container: 1440px;
+  --section-space: clamp(44px, 5vw, 76px);
   --p-bg: #0a0d14; --p-surface: #131824; --p-ink: #e9edf3; --p-muted: #8891a1;
   --p-accent: #5ab9fc; --p-accent-ink: #0a0d14; --p-action: #5ab9fc; --p-action-ink: #0a0d14;
   --p-inv-bg: #e9edf3; --p-inv-surface: #d7dbe1; --p-inv-ink: #0a0d14; --p-inv-muted: #54575f;
@@ -38,7 +40,16 @@ html[data-buttons="tonal"] .btn-row .btn--secondary { border-color: #465268; }
 a.link { color: var(--p-accent); }
 code, .terminal-path { font-family: var(--font-mono); font-size: .88em; }
 p code { white-space: normal; overflow-wrap: anywhere; }
-#top, main > section { scroll-margin-top: 0; }
+
+/* Only the showcase fills the viewport. Keep headings clear of the fixed nav. */
+#top > .section, footer.closing {
+  display: block;
+  height: auto;
+  min-height: 0;
+  padding-block: var(--section-space);
+  scroll-margin-top: var(--nav);
+}
+#top > .section > .wrap, footer.closing > .wrap { height: auto; }
 
 /* Showcase cover and video player. */
 .hero--centred { --g-kp: .31; --hpadb: 36px; --hgap: clamp(24px, 5svh, 64px); }
@@ -104,7 +115,8 @@ p code { white-space: normal; overflow-wrap: anywhere; }
 }
 
 /* The two panes share a single frame. The terminal keeps commands selectable at every width. */
-#workflow .wrap { gap: 20px; }
+#workflow.section { padding-top: clamp(24px, 3vw, 44px); }
+#workflow .wrap { gap: 16px; }
 #gui-guide .t-lead code { white-space: nowrap; }
 #workflow .t-lead, .stack-5 p.t-lead { color: #b5c0d1; }
 .app.frame::before { content: none; }
@@ -137,7 +149,7 @@ p code { white-space: normal; overflow-wrap: anywhere; }
 .terminal-path { margin-left: auto; color: #b1bdd5; }
 .terminal [role="tabpanel"]:not([hidden]) {
   display: flex; flex-direction: column; justify-content: center; align-items: stretch;
-  gap: clamp(12px, 2svh, 22px); padding: 24px var(--inset);
+  gap: 18px; padding: 24px var(--inset);
 }
 .terminal h3, .setup h3 { font-size: var(--t-lead); font-weight: 560; }
 .terminal p { font-size: clamp(16px, 1.25vw, 18px); color: #c8d1e0; max-width: 64ch; }
@@ -161,39 +173,30 @@ p code { white-space: normal; overflow-wrap: anywhere; }
 }
 
 /* Runtime, installation and support. */
-main #engine { min-height: 100svh; padding-block: var(--padt) var(--padb); align-content: stretch; background-color: #0e1420; }
-#engine .grid, #compatibility .grid { flex: 1; }
-#engine li { grid-template-columns: 1fr; padding-block: clamp(12px,2.4svh,26px); }
+#engine { background-color: #0e1420; }
+#engine li { grid-template-columns: 1fr; padding-block: 16px; }
 .rows__name { font-size: var(--t-lead); }
 .diagram { position: relative; background: #0b1220cc; border-radius: var(--r-lg); min-height: 420px; }
 .diagram .dg { position: absolute; inset: 0; height: 100%; background: radial-gradient(#28364b 0.9px, transparent 1px) 50% 50% / 19px 19px; }
-#install-title { font-size: clamp(55px, 11vw, 160px); letter-spacing: -.048em; max-width: 100%; }
-.setup { margin-top: clamp(44px, 11svh, 128px); }
+#install-title { font-size: clamp(48px, 5.3vw, 76px); letter-spacing: -.048em; max-width: 100%; }
+.setup { align-items: center; }
 .install-steps { display: grid; align-content: start; gap: 28px; }
 .install-steps h3 { margin-bottom: 12px; }
 #compatibility { background: var(--p-surface); }
 #support { hyphens: none; text-wrap: balance; }
-#compatibility .faq { display: grid; align-content: space-between; }
-#compatibility .faq__item { gap: 6px; padding-block: 14px; }
+#compatibility .faq__item { gap: 6px; padding-block: 18px; }
 #compatibility .faq__item:first-child { padding-top: 0; }
 #compatibility .faq p { color: #c0cbdb; }
-.closing__cta { container-type: inline-size; }
-.close__word { color: var(--ink); font-size: 25.8cqw; text-align: left; letter-spacing: -.041em; overflow: visible; margin-block: auto; }
+footer.closing { padding-bottom: 32px; }
+footer.closing > .wrap { grid-template-rows: auto auto; row-gap: clamp(32px, 4vw, 56px); }
+.closing__cta { container-type: inline-size; gap: clamp(24px, 3vw, 44px); }
+.close__word { color: var(--ink); font-size: 25.8cqw; text-align: left; letter-spacing: -.041em; overflow: visible; margin: 0; }
 
 @media (max-height: 800px) and (min-width: 640px) {
   .hero--centred { --hgap: 18px; --hpadb: 24px; }
   .hero--centred .hero__c { gap: 12px; }
-  #workflow .wrap { gap: 16px; }
-  #workflow .app { min-height: 406px; }
-  .command-list button { padding-block: 7px; }
-  .terminal [role="tabpanel"]:not([hidden]) { gap: 12px; padding-block: 14px; }
-  #compatibility .faq__item { padding-block: 9px; }
-  main > section.section, footer.closing { --padt: 100px; --padb: 40px; }
-  footer.closing > .wrap { row-gap: 32px; }
-  .close__word { font-size: min(23cqw, 31svh); }
 }
 @media (min-width: 640px) and (max-height: 690px) {
-  main > section.section, footer.closing { height: auto; min-height: 100svh; }
   main > section.hero { min-height: 650px; }
 }
 @media (max-width: 1023px) {
@@ -201,17 +204,16 @@ main #engine { min-height: 100svh; padding-block: var(--padt) var(--padb); align
   .hero--centred .hero__lead { max-width: 48ch; font-size: 20px; }
   main .grid { row-gap: 28px; }
   #workflow .t-lead, .stack-5 p.t-lead { max-width: 54ch; }
-  #workflow .app { grid-template-columns: 100%; grid-template-rows: auto 1fr; min-height: max-content; flex-basis: auto; }
+  #workflow .app { grid-template-columns: 100%; }
   .command-list { grid-template-columns: repeat(5, 1fr); grid-template-rows: auto; }
   .command-list button { padding: 16px 0; justify-items: center; border: 0; font-size: 17px; min-height: 48px; }
   .command-list button[aria-selected="true"] { background: transparent; box-shadow: inset 0 -3px var(--p-action); }
   .command-list small { display: none; }
   .terminal { --inset: 32px; border-radius: 0 0 var(--r-lg) var(--r-lg); }
   .terminal [role="tabpanel"]:not([hidden]) { padding-block: 32px; gap: 24px; }
-  #engine .grid, #compatibility .grid { grid-template-rows: auto 1fr; }
   #engine li { padding-block: 10px; }
   .diagram { min-height: 352px; }
-  .setup { margin-top: 6svh; row-gap: 6svh; }
+  main .setup { row-gap: 32px; }
   #compatibility .faq__item { padding-block: 10px; }
 }
 @media (max-width: 639px) {
@@ -224,23 +226,19 @@ main #engine { min-height: 100svh; padding-block: var(--padt) var(--padb); align
   .hero--centred .hero__window { margin-top: 26px; min-height: 205px; }
   .hero--centred .btn-row { margin-top: 6px; }
   .hero--centred .btn { min-height: 46px; }
-  main > section.section, footer.closing { --padt: 84px; --padb: 48px; }
-  #workflow .wrap { gap: 16px; }
   main .grid { row-gap: 18px; }
   .command-list button { padding-block: 12px; font-size: 14px; }
   .terminal { --inset: 18px; }
   .terminal-top { font-size: 14px; gap: 8px; }
-  .terminal [role="tabpanel"]:not([hidden]) { gap: 16px; padding-block: 22px; }
+  .terminal [role="tabpanel"]:not([hidden]) { gap: 12px; padding-block: 16px; }
   .terminal-path { font-size: 11px; }
   .snippet { padding: 4px 4px 4px 12px; gap: 4px; min-height: 52px; }
   .snippet code { font-size: 13px; line-height: 1.5; }
-  .diagram { min-height: 264px; }
+  .diagram { min-height: 304px; }
   #engine .stack-5 > * + *, #compatibility .stack-5 > * + * { margin-top: 10px; }
   #engine li { padding-block: 6px; }
   #install-title { font-size: 14vw; }
-  .setup { margin-top: 34px; row-gap: 36px; }
   #compatibility .faq__item { padding-block: 10px; gap: 4px; }
-  footer .close__word { font-size: 25.8cqw; }
 }
 @media (max-width: 359px) {
   .terminal-top .terminal-path { display: none; }
@@ -289,14 +287,14 @@ main #engine { min-height: 100svh; padding-block: var(--padt) var(--padb); align
 .modes button:hover { background: #273345; color: white; }
 .modes button[aria-selected="true"] { background: var(--action); color: var(--action-ink); }
 .modes svg, .zoom svg { width: 20px; height: 20px; stroke: currentColor; stroke-linejoin: round; stroke-linecap: round; stroke-width: 1.6; fill: none; }
-.workflow-view { display: flex; flex-direction: column; gap: 32px; }
-.workflow-view .app { flex: 1 0 auto; min-height: 0; }
+.workflow-view { display: flex; flex-direction: column; gap: 24px; }
 .steps { grid-template-rows: repeat(3,1fr); }
 .steps button { gap: 8px; }
 .capture { display: flex; flex-direction: column; background: #0d0f14; min-height: 0; }
 .capture > p { display: none; }
 .zoom {
-  flex: 1; min-height: 0; position: relative; background: transparent; border: 0; padding: 0;
+  /* Match the Hub capture instead of stretching the panel to fill the screen. */
+  aspect-ratio: 1000 / 580; flex: auto; position: relative; background: transparent; border: 0; padding: 0;
   width: 100%; color: white; cursor: zoom-in;
 }
 .zoom img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
@@ -314,27 +312,26 @@ body:has(dialog[open]) { overflow: hidden; }
 #viewer img { width: auto; max-width: 92vw; max-height: 84svh; object-fit: contain; }
 #viewer form { position: absolute; inset: 0 0 auto auto; z-index: 1; }
 .close-viewer { display: grid; place-content: center; font-size: 26px; cursor: pointer; }
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .steps button { padding: 10px 18px; gap: 5px; }
+  .steps small { font-size: 14px; line-height: 1.4; }
+}
 @media (min-width: 1024px) and (max-height: 800px) {
   .workflow-view { gap: 20px; }
   .workflow-view .t-lead { font-size: 17px; }
 }
 @media (max-width: 1023px) {
-  #workflow .workflow-view { flex-basis: auto; }
   .steps { grid-template-rows: auto; grid-template-columns: 1.4fr 1fr 1fr; }
   .capture > p { display: block; padding: 18px; color: #c9d6e9; background: #0e141f; }
-  .zoom { min-height: min(52vw, 460px); }
 }
 @media (max-width: 639px) {
   .workflow-head { align-items: stretch; flex-direction: column; }
   .workflow-view { gap: 20px; }
   #workflow .t-lead { font-size: 16px; }
   .modes button { font-size: 15px; }
-  .terminal [role="tabpanel"]:not([hidden]) { padding-block: 16px; gap: 12px; }
-  .zoom { container-type: inline-size; }
-  #gui-pick .zoom img, #gui-play .zoom img {
-    object-fit: cover; max-height: 112cqw; margin-block: auto;
-  }
-  #gui-open .zoom img { object-fit: cover; max-height: 73cqw; object-position: 100% top; margin-block: auto; }
+  .zoom { aspect-ratio: 4 / 3; }
+  .zoom img { object-fit: cover; }
+  #gui-open .zoom img { object-position: right top; }
   .zoom svg { right: 6px; bottom: 6px; width: 34px; height: 34px; padding: 7px; }
   #viewer img { min-width: 800px; max-width: none; max-height: none; }
   #viewer .viewport { max-height: 80svh; }

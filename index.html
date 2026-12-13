@@ -95,7 +95,7 @@
           </button>
         </div>
       </div>
-      <div id="cli-guide" class="workflow-view fill" role="tabpanel" aria-labelledby="mode-cli" hidden>
+      <div id="cli-guide" class="workflow-view" role="tabpanel" aria-labelledby="mode-cli" hidden>
         <p class="t-lead">Run these commands from your project folder. Unbound reads Unity scenes, prefabs, packages and C# scripts.</p>
         <div class="ui ui-panel app frame" aria-label="Unbound command guide" role="group">
           <div class="app__pane app__pane--list command-list" role="tablist" aria-orientation="vertical" aria-label="Workflow commands">
@@ -144,12 +144,12 @@
           </div>
         </div>
       </div>
-      <div id="gui-guide" class="workflow-view fill" role="tabpanel" aria-labelledby="mode-gui">
+      <div id="gui-guide" class="workflow-view" role="tabpanel" aria-labelledby="mode-gui">
         <p class="t-lead">Run <code>unbound edit --hub</code> to launch Unbound Hub. Add a Unity project once, then open it from the Projects list.</p>
         <div class="ui ui-panel app frame gallery" role="group" aria-label="Open a Unity project in Unbound Hub">
           <div class="command-list steps" role="tablist" aria-label="Hub steps">
-            <button type="button" role="tab" id="step-pick" aria-selected="true" aria-controls="gui-pick"><span>Add from Disk</span><small>Choose the root folder containing Assets and ProjectSettings, then click Add Project.</small></button>
-            <button type="button" role="tab" id="step-open" aria-selected="false" aria-controls="gui-open"><span>Open</span><small>Check the Unity version beside the project and click Open to launch the editor.</small></button>
+            <button type="button" role="tab" id="step-pick" aria-selected="true" aria-controls="gui-pick"><span>Add from Disk</span><small>Select the folder with Assets and ProjectSettings, then click Add Project.</small></button>
+            <button type="button" role="tab" id="step-open" aria-selected="false" aria-controls="gui-open"><span>Open</span><small>Check the project’s Unity version and click Open to launch the editor.</small></button>
             <button type="button" role="tab" id="step-play" aria-selected="false" aria-controls="gui-play"><span>Play</span><small>Press Play on the editor toolbar to run the scene in the Game view.</small></button>
           </div>
           <div class="capture" role="tabpanel" id="gui-pick" aria-labelledby="step-pick">
@@ -207,9 +207,9 @@
 
   <section class="section" id="install" data-moment="letters-assemble" data-moment-opts='{"spread":0.48}' aria-labelledby="install-title">
     <div class="wrap">
-      <h2 class="mo-la__type" id="install-title">Get Unbound</h2>
       <div class="grid setup">
         <div class="span-5 stack-5">
+          <h2 class="mo-la__type" id="install-title">Get Unbound</h2>
           <p class="t-lead">Install the <a class="inline-link" href="https://dotnet.microsoft.com/en-us/download/dotnet/10.0">.NET 10 runtime</a> on your machine.</p>
           <p>Use the shell installer on Linux x86_64 or Apple silicon Macs. On Windows x86_64, extract the release ZIP.</p>
           <p>Add <code>~/.local/bin</code> to your PATH after running the installer.</p>
