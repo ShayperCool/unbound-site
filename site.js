@@ -45,3 +45,14 @@ for (const snippet of document.querySelectorAll('.snippet')) {
   });
   snippet.append(button);
 }
+
+// Follow the section at the top of the reading area, including hash navigation.
+const navLinks = [...document.querySelectorAll('.nav__links a[href^="#"]')];
+const observer = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    const link = navLinks.find(item => item.hash === '#' + entry.target.id);
+    if (entry.intersectionRatio >= 0.5) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}, { threshold: 0.5 });
+for (const link of navLinks) observer.observe(document.querySelector(link.hash));

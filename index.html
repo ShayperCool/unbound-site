@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-type="software" data-radius="sharp" data-buttons="tonal" data-ground="sage" data-motion>
+<html lang="en" data-type="software" data-tone="dark" data-mode="dark" data-radius="sharp" data-buttons="tonal" data-ground="sky" data-motion>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -15,7 +15,8 @@
   <meta property="og:image" content="https://unboundengine.dev/share.jpg">
   <meta property="og:image:alt" content="Unbound rendering a mountain range as wireframe and shaded geometry">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a0d14">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/hostgrotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/system.css">
@@ -33,8 +34,8 @@
   <link rel="modulepreload" href="assets/moments/letters-assemble/moment.js">
 </head>
 <body>
-<!-- Software · white-link-blue · Host Grotesk / JetBrains Mono · nav-centre · centred media
-     space · tonal · original Unbound mark · sage · topglow / band · letters-assemble · close-word / footer-statement -->
+<!-- Software · blue-black-cornflower · Host Grotesk / JetBrains Mono · nav-centre · centred media
+     space · tonal · original Unbound mark · sky · topglow / dots · letters-assemble · close-word / footer-dark -->
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
@@ -60,7 +61,7 @@
       <div class="hero__c">
         <a class="release" href="https://github.com/ShayperCool/unbound/releases/tag/v6.0.1"><span>v6.0.1</span> Release notes <span aria-hidden="true">→</span></a>
         <h1 id="intro">A game engine for Unity projects</h1>
-        <p class="hero__lead">Unbound is an open-source engine that runs Unity 6 projects from source. Skip the Editor and the player build.</p>
+        <p class="hero__lead">Unbound is an open-source runtime for Unity 6. Play your game from source without opening the Editor or building a player.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="#install">Get Unbound <span aria-hidden="true">↓</span></a>
           <a class="btn btn--secondary" href="https://github.com/ShayperCool/unbound"><img data-icon="github" src="assets/icons/github.svg" width="19" height="19" alt="">View on GitHub</a>
@@ -77,12 +78,12 @@
             <source media="(max-width: 720px)" srcset="media/wire-small.webp">
             <img src="media/wire.webp" alt="A triangular wireframe of the same mountain range" width="2000" height="800" fetchpriority="high">
           </picture>
-          <div class="scene-labels" aria-hidden="true">
+          <div class="scene-labels" id="render-modes">
             <span><svg viewBox="0 0 20 20"><path d="M10 1 18 5.5V15L10 19 2 15V5.5L10 1ZM2 5.5 10 10 18 5.5M10 10V19M2 15l8-14 8 14"/></svg>Wireframe</span>
             <span><svg viewBox="0 0 20 20"><path d="M10 1 18 5.5V15L10 19 2 15V5.5L10 1ZM2 5.5 10 10 18 5.5M10 10V19"/><path fill="currentColor" d="m2 5.5 8 4.5v9l-8-4Z"/></svg>Shaded</span>
           </div>
           <div class="divider" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></svg></span></div>
-          <input type="range" value="45" min="0" max="100" aria-label="Compare wireframe and shaded rendering" aria-valuetext="45% wireframe">
+          <input type="range" value="45" min="0" max="100" aria-labelledby="render-modes" aria-valuetext="45% wireframe">
         </div>
       </div>
     </div></div>
@@ -91,10 +92,10 @@
   <section class="section" id="workflow" aria-labelledby="workflow-title">
     <div class="wrap">
       <div class="grid">
-        <h2 class="span-5" id="workflow-title">Your project in the terminal</h2>
-        <p class="t-lead span-6 start-7">Point Unbound at the folder you already open in Unity. It reads your scenes, prefabs and .meta files, resolves packages and compiles your C# scripts.</p>
+        <h2 class="span-5" id="workflow-title">The CLI workflow</h2>
+        <p class="t-lead span-6 start-7">Run these commands in the root of your Unity project. Unbound reads scenes, prefabs and .meta files, resolves packages and compiles C# scripts.</p>
       </div>
-      <div class="app fill" aria-label="Unbound command guide" role="group">
+      <div class="app frame fill" aria-label="Unbound command guide" role="group">
         <div class="command-list" role="tablist" aria-label="Workflow commands">
           <button type="button" role="tab" id="cmd-run" aria-selected="true" aria-controls="pane-run"><span>Run</span><small>Play with hot reload</small></button>
           <button type="button" role="tab" id="cmd-edit" aria-selected="false" aria-controls="pane-edit"><span>Edit</span><small>Work in the scene view</small></button>
@@ -143,18 +144,18 @@
     </div>
   </section>
 
-  <section class="section bg-band" id="engine" aria-labelledby="engine-title">
+  <section class="section bg-dots" id="engine" aria-labelledby="engine-title">
     <div class="wrap">
       <div class="grid">
         <div class="span-5 stack-5">
-          <h2 id="engine-title">Rust under the hood</h2>
-          <p class="t-lead">Your C# code runs on CoreCLR and calls the Unity API. Unbound handles the player loop and scene data in Rust.</p>
+          <h2 id="engine-title">Inside the engine</h2>
+          <p class="t-lead">Your C# scripts call the Unity API on CoreCLR. Rust handles scene data and the player loop.</p>
           <ul class="rows">
-            <li><span class="rows__name">Rendering</span><p>wgpu draws frames on Vulkan, OpenGL Core or Metal.</p></li>
-            <li><span class="rows__name">Physics</span><p>PhysX handles 3D simulation. A C# port of Box2D handles 2D.</p></li>
-            <li><span class="rows__name">Audio</span><p>A native mixer processes sources, effects and spatial sound.</p></li>
+            <li><span class="rows__name">Rendering</span><p>wgpu targets Vulkan, OpenGL Core and Metal.</p></li>
+            <li><span class="rows__name">Physics</span><p>PhysX runs 3D physics and Box2D runs 2D.</p></li>
+            <li><span class="rows__name">Audio</span><p>A native mixer handles effects and 3D sound.</p></li>
           </ul>
-          <a class="link" href="https://github.com/ShayperCool/unbound/blob/main/docs/ARCHITECTURE.md">Read the architecture guide <span aria-hidden="true">↗</span></a>
+          <a class="link" href="https://github.com/ShayperCool/unbound/blob/main/docs/ARCHITECTURE.md">Read the architecture guide</a>
         </div>
         <div class="span-6 start-7 diagram">
           <div class="dg" data-diagram>
@@ -172,17 +173,18 @@
 
   <section class="section" id="install" data-moment="letters-assemble" data-moment-opts='{"spread":0.48}' aria-labelledby="install-title">
     <div class="wrap">
-      <h2 class="mo-la__type" id="install-title">Install Unbound</h2>
+      <h2 class="mo-la__type" id="install-title">Get Unbound</h2>
       <div class="grid setup">
         <div class="span-5 stack-5">
-          <p class="t-lead">On Linux x86_64 or macOS with Apple silicon, install the <a class="link" href="https://dotnet.microsoft.com/en-us/download/dotnet/10.0">.NET 10 runtime</a> first.</p>
+          <p class="t-lead">On Linux x86_64 or macOS with Apple silicon, install the <a class="inline-link" href="https://dotnet.microsoft.com/en-us/download/dotnet/10.0">.NET 10 runtime</a> first.</p>
+          <p>Use OpenGL Core or Vulkan on Linux and Metal on macOS.</p>
           <p>The installer links Unbound into <code>~/.local/bin</code>. Make sure that directory is on your PATH.</p>
-          <a class="link" href="https://github.com/ShayperCool/unbound/releases/latest">Download a release archive <span aria-hidden="true">↗</span></a>
+          <a class="link" href="https://github.com/ShayperCool/unbound/releases/latest">Download a release archive</a>
         </div>
         <div class="span-6 start-7 install-steps">
           <div><h3>Install the CLI</h3><div class="snippet"><code>curl -fsSL https://raw.githubusercontent.com/ShayperCool/unbound/main/install.sh | sh</code></div></div>
           <div><h3>Run your project</h3><div class="snippet"><code>unbound run -p ~/projects/my-game</code></div></div>
-          <p>Replace the path with your Unity project folder. <a class="link" href="https://github.com/ShayperCool/unbound-showcase">Try the demo project <span aria-hidden="true">↗</span></a></p>
+          <p>Replace the path with your Unity project folder. <a class="inline-link" href="https://github.com/ShayperCool/unbound-showcase">Try the demo project</a></p>
         </div>
       </div>
     </div>
@@ -192,20 +194,20 @@
     <div class="wrap"><div class="grid">
       <div class="span-5 stack-5">
         <h2 id="support">Unity compatibility</h2>
-        <p class="t-lead">Unbound is in active development. The reference release for Unity 6.0 projects is 6000.0.71f1.</p>
-        <a class="link" href="https://github.com/ShayperCool/unbound/blob/main/docs/COMPATIBILITY_GAPS.md">See known gaps <span aria-hidden="true">↗</span></a>
+        <p class="t-lead">Unbound targets Unity 6.0 and uses 6000.0.71f1 as its reference. Some editor APIs are still stubs.</p>
+        <a class="link" href="https://github.com/ShayperCool/unbound/blob/main/docs/COMPATIBILITY_GAPS.md">See known gaps</a>
       </div>
       <div class="faq span-6 start-7">
-        <div class="faq__item"><h3>Do I need the Unity Editor installed?</h3><p>No. Unbound reads reference files from Unity Hub or, with your consent, downloads the matching Unity archive once. It can take several gigabytes. Unity’s terms apply.</p></div>
-        <div class="faq__item"><h3>Which render pipelines work?</h3><p>Unbound supports the Built-in Render Pipeline and URP 17. HDRP is unsupported.</p></div>
-        <div class="faq__item"><h3>Can I reopen the project in Unity?</h3><p>Yes. Unbound saves scenes and prefabs in Unity’s format. It keeps its own project cache in <code>Library/Unbound</code>.</p></div>
-        <div class="faq__item"><h3>How do I check my project?</h3><p>Run <code>unbound doctor -p .</code> for unsupported content and <code>unbound api-gaps -p .</code> for missing API calls.</p></div>
+        <div class="faq__item"><h3>Do I need the Unity Editor installed?</h3><p>No. Unbound uses files from a Hub installation or asks to download a Unity archive once. Allow several GB. Unity’s terms apply.</p></div>
+        <div class="faq__item"><h3>Which render pipelines work?</h3><p>The Built-in Render Pipeline and URP 17 work. HDRP is unsupported.</p></div>
+        <div class="faq__item"><h3>Can I reopen the project in Unity?</h3><p>Yes. Unbound saves Unity scenes and prefabs and keeps its cache in <code>Library/Unbound</code>.</p></div>
+        <div class="faq__item"><h3>How do I check my project?</h3><p>Run <code>unbound doctor -p .</code> for content and <code>unbound api-gaps -p .</code> for missing APIs.</p></div>
         <div class="faq__item"><h3>Can I run tests on CI?</h3><p>Yes. The CLI runs Unity Test Framework tests and writes NUnit XML results.</p></div>
       </div>
     </div></div>
   </section>
 </main>
-<footer class="closing footer--statement" id="contact">
+<footer class="footer closing footer--dark" id="contact">
   <div class="wrap">
     <div class="closing__cta close--word">
       <div class="section-head--split">
