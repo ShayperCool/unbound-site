@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="tonal" data-ground="sage" data-motion>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <title>Unbound — Open-source game engine for Unity projects</title>
+  <meta name="description" content="Run Unity 6 projects from source on Linux and macOS, hot reload C# and assets, and automate tests with the Unbound CLI.">
+  <link rel="canonical" href="https://unboundengine.dev/">
+  <meta property="og:title" content="Unbound — A game engine for Unity projects">
+  <meta property="og:description" content="Open a project from the terminal. Run it from source, edit live and test headlessly with Rust and CoreCLR.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://unboundengine.dev/">
+  <meta property="og:image" content="https://unboundengine.dev/share.jpg">
+  <meta property="og:image:alt" content="Unbound rendering a mountain range as wireframe and shaded geometry">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/hostgrotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/system.css">
+  <link rel="stylesheet" href="assets/ui/cards.css">
+  <link rel="stylesheet" href="assets/motion/motion.css">
+  <link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+  <link rel="stylesheet" href="assets/layout/layout.css">
+  <link rel="stylesheet" href="assets/diagrams/diagram.css">
+  <link rel="stylesheet" href="assets/moments/letters-assemble/moment.css">
+  <link rel="stylesheet" href="site.css">
+  <script>document.documentElement.classList.add('m-enter','mo-js');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700);setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+  <script src="assets/backgrounds/backgrounds.js"></script>
+  <link rel="modulepreload" href="assets/moments/moments.js">
+  <link rel="modulepreload" href="assets/moments/lib.js">
+  <link rel="modulepreload" href="assets/moments/letters-assemble/moment.js">
+</head>
+<body>
+<!-- Software · white-link-blue · Host Grotesk / JetBrains Mono · nav-centre · centred media
+     space · tonal · original Unbound mark · sage · topglow / band · letters-assemble · close-word / footer-statement -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><img src="icon.svg" width="32" height="32" alt="">Unbound</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#workflow">Workflow</a></div>
+      <div class="nav__item"><a class="nav__link" href="#engine">Engine</a></div>
+      <div class="nav__item"><a class="nav__link" href="#compatibility">Compatibility</a></div>
+      <div class="nav__item"><a class="nav__link" href="https://github.com/ShayperCool/unbound#use">Docs <span aria-hidden="true">↗</span></a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="https://github.com/ShayperCool/unbound"><img data-icon="github" src="assets/icons/github.svg" width="19" height="19" alt="">GitHub</a>
+      <a class="btn btn--primary" href="#install">Get Unbound</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-label="Menu" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<main id="top">
+  <section class="hero hero--centred bg-topglow" data-enter aria-labelledby="intro">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <a class="release" href="https://github.com/ShayperCool/unbound/releases/tag/v6.0.1"><span>v6.0.1</span> Release notes <span aria-hidden="true">→</span></a>
+        <h1 id="intro">A game engine for Unity projects</h1>
+        <p class="hero__lead">Unbound is an open-source engine that runs Unity 6 projects from source. Skip the Editor and the player build.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#install">Get Unbound <span aria-hidden="true">↓</span></a>
+          <a class="btn btn--secondary" href="https://github.com/ShayperCool/unbound"><img data-icon="github" src="assets/icons/github.svg" width="19" height="19" alt="">View on GitHub</a>
+        </div>
+      </div>
+      <!-- Both render passes below were captured in Unbound. The optional comparison film uses this slot. -->
+      <div class="hero__window" id="showreel">
+        <div class="scene" style="--split: 45%">
+          <picture>
+            <source media="(max-width: 720px)" srcset="media/ice-small.webp">
+            <img src="media/ice.webp" alt="Snow-covered peaks rendered in Unbound" width="2000" height="800" fetchpriority="high">
+          </picture>
+          <picture class="mesh">
+            <source media="(max-width: 720px)" srcset="media/wire-small.webp">
+            <img src="media/wire.webp" alt="A triangular wireframe of the same mountain range" width="2000" height="800" fetchpriority="high">
+          </picture>
+          <div class="scene-labels" aria-hidden="true">
+            <span><svg viewBox="0 0 20 20"><path d="M10 1 18 5.5V15L10 19 2 15V5.5L10 1ZM2 5.5 10 10 18 5.5M10 10V19M2 15l8-14 8 14"/></svg>Wireframe</span>
+            <span><svg viewBox="0 0 20 20"><path d="M10 1 18 5.5V15L10 19 2 15V5.5L10 1ZM2 5.5 10 10 18 5.5M10 10V19"/><path fill="currentColor" d="m2 5.5 8 4.5v9l-8-4Z"/></svg>Shaded</span>
+          </div>
+          <div class="divider" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></svg></span></div>
+          <input type="range" value="45" min="0" max="100" aria-label="Compare wireframe and shaded rendering" aria-valuetext="45% wireframe">
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="workflow" aria-labelledby="workflow-title">
+    <div class="wrap">
+      <div class="grid">
+        <h2 class="span-5" id="workflow-title">Your project in the terminal</h2>
+        <p class="t-lead span-6 start-7">Point Unbound at the folder you already open in Unity. It reads your scenes, prefabs and .meta files, resolves packages and compiles your C# scripts.</p>
+      </div>
+      <div class="app fill" aria-label="Unbound command guide" role="group">
+        <div class="command-list" role="tablist" aria-label="Workflow commands">
+          <button type="button" role="tab" id="cmd-run" aria-selected="true" aria-controls="pane-run"><span>Run</span><small>Play with hot reload</small></button>
+          <button type="button" role="tab" id="cmd-edit" aria-selected="false" aria-controls="pane-edit"><span>Edit</span><small>Work in the scene view</small></button>
+          <button type="button" role="tab" id="cmd-mcp" aria-selected="false" aria-controls="pane-mcp"><span>MCP</span><small>Connect an AI agent</small></button>
+          <button type="button" role="tab" id="cmd-test" aria-selected="false" aria-controls="pane-test"><span>Test</span><small>Run tests in CI</small></button>
+          <button type="button" role="tab" id="cmd-check" aria-selected="false" aria-controls="pane-check"><span>Check</span><small>Find compatibility gaps</small></button>
+        </div>
+        <div class="terminal">
+          <div class="terminal-top"><span aria-hidden="true">›_</span> Terminal <span class="terminal-path">~/projects/my-game</span></div>
+          <div role="tabpanel" id="pane-run" aria-labelledby="cmd-run">
+            <h3>Play from source</h3>
+            <p>Start in your project folder. Unbound opens the first scene in Build Settings and reloads C# scripts and assets as you edit them.</p>
+            <div class="snippet"><code>unbound run -p .</code></div>
+            <p>To start in a specific scene, pass its path from the project root.</p>
+            <div class="snippet"><code>unbound run -p . --scene Assets/Scenes/Level1.unity</code></div>
+          </div>
+          <div role="tabpanel" id="pane-edit" aria-labelledby="cmd-edit" hidden>
+            <h3>Scene editing</h3>
+            <p>Select objects, adjust transforms with the gizmos and undo changes. Save the scene in Unity’s YAML format.</p>
+            <div class="snippet"><code>unbound edit -p .</code></div>
+            <p>Press F to frame a selection. Use W, E and R to move, rotate and scale. Save with Ctrl+S or Cmd+S.</p>
+          </div>
+          <div role="tabpanel" id="pane-mcp" aria-labelledby="cmd-mcp" hidden>
+            <h3>A shared editing session</h3>
+            <p>Connect an MCP client to the editor. Your agent can inspect the selected object, edit prefabs and run tests in the same session.</p>
+            <div class="snippet"><code>unbound edit -p . --mcp-http 127.0.0.1:7842</code></div>
+            <p>For a client that starts its own process, use the stdio transport.</p>
+            <div class="snippet"><code>unbound edit -p . --headless --mcp-stdio</code></div>
+          </div>
+          <div role="tabpanel" id="pane-test" aria-labelledby="cmd-test" hidden>
+            <h3>Headless tests</h3>
+            <p>Run Unity Test Framework tests from a build agent. Unbound writes NUnit XML results for your CI pipeline.</p>
+            <div class="snippet"><code>unbound test -p .</code></div>
+            <p>To check how a scene starts, run the game for 300 frames without a window.</p>
+            <div class="snippet"><code>unbound run -p . --headless 300</code></div>
+          </div>
+          <div role="tabpanel" id="pane-check" aria-labelledby="cmd-check" hidden>
+            <h3>Project diagnostics</h3>
+            <p>Check for content the engine cannot read before you start a session.</p>
+            <div class="snippet"><code>unbound doctor -p .</code></div>
+            <p>Scan the Unity API calls in your code to find missing members and stubs.</p>
+            <div class="snippet"><code>unbound api-gaps -p .</code></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-band" id="engine" aria-labelledby="engine-title">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-5">
+          <h2 id="engine-title">Rust under the hood</h2>
+          <p class="t-lead">Your C# code runs on CoreCLR and calls the Unity API. Unbound handles the player loop and scene data in Rust.</p>
+          <ul class="rows">
+            <li><span class="rows__name">Rendering</span><p>wgpu draws frames on Vulkan, OpenGL Core or Metal.</p></li>
+            <li><span class="rows__name">Physics</span><p>PhysX handles 3D simulation. A C# port of Box2D handles 2D.</p></li>
+            <li><span class="rows__name">Audio</span><p>A native mixer processes sources, effects and spatial sound.</p></li>
+          </ul>
+          <a class="link" href="https://github.com/ShayperCool/unbound/blob/main/docs/ARCHITECTURE.md">Read the architecture guide <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="span-6 start-7 diagram">
+          <div class="dg" data-diagram>
+            <script type="application/json">
+              {"layout":"lanes","curve":"curve","alt":"C# scripts run on CoreCLR. Unbound connects them to rendering, physics and audio.",
+                "input":{"label":"C# scripts","icon":"ui:file-code","meta":"CoreCLR"},
+                "core":{"label":"Unbound","icon":"icon.svg"},
+                "lanes":[{"label":"Rendering","icon":"ui:monitor","meta":"wgpu"},{"label":"Physics","icon":"ui:box","meta":"PhysX, Box2D"},{"label":"Audio","icon":"ui:audio-lines","meta":"Mixer"}]}
+            </script>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="install" data-moment="letters-assemble" data-moment-opts='{"spread":0.48}' aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 class="mo-la__type" id="install-title">Install Unbound</h2>
+      <div class="grid setup">
+        <div class="span-5 stack-5">
+          <p class="t-lead">On Linux x86_64 or macOS with Apple silicon, install the <a class="link" href="https://dotnet.microsoft.com/en-us/download/dotnet/10.0">.NET 10 runtime</a> first.</p>
+          <p>The installer links Unbound into <code>~/.local/bin</code>. Make sure that directory is on your PATH.</p>
+          <a class="link" href="https://github.com/ShayperCool/unbound/releases/latest">Download a release archive <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="span-6 start-7 install-steps">
+          <div><h3>Install the CLI</h3><div class="snippet"><code>curl -fsSL https://raw.githubusercontent.com/ShayperCool/unbound/main/install.sh | sh</code></div></div>
+          <div><h3>Run your project</h3><div class="snippet"><code>unbound run -p ~/projects/my-game</code></div></div>
+          <p>Replace the path with your Unity project folder. <a class="link" href="https://github.com/ShayperCool/unbound-showcase">Try the demo project <span aria-hidden="true">↗</span></a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="compatibility" aria-labelledby="support">
+    <div class="wrap"><div class="grid">
+      <div class="span-5 stack-5">
+        <h2 id="support">Unity compatibility</h2>
+        <p class="t-lead">Unbound is in active development. The reference release for Unity 6.0 projects is 6000.0.71f1.</p>
+        <a class="link" href="https://github.com/ShayperCool/unbound/blob/main/docs/COMPATIBILITY_GAPS.md">See known gaps <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="faq span-6 start-7">
+        <div class="faq__item"><h3>Do I need the Unity Editor installed?</h3><p>No. Unbound reads reference files from Unity Hub or, with your consent, downloads the matching Unity archive once. It can take several gigabytes. Unity’s terms apply.</p></div>
+        <div class="faq__item"><h3>Which render pipelines work?</h3><p>Unbound supports the Built-in Render Pipeline and URP 17. HDRP is unsupported.</p></div>
+        <div class="faq__item"><h3>Can I reopen the project in Unity?</h3><p>Yes. Unbound saves scenes and prefabs in Unity’s format. It keeps its own project cache in <code>Library/Unbound</code>.</p></div>
+        <div class="faq__item"><h3>How do I check my project?</h3><p>Run <code>unbound doctor -p .</code> for unsupported content and <code>unbound api-gaps -p .</code> for missing API calls.</p></div>
+        <div class="faq__item"><h3>Can I run tests on CI?</h3><p>Yes. The CLI runs Unity Test Framework tests and writes NUnit XML results.</p></div>
+      </div>
+    </div></div>
+  </section>
+</main>
+<footer class="closing footer--statement" id="contact">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2>Run your first scene</h2></div>
+        <a class="btn btn--primary" href="#install">Get Unbound <span aria-hidden="true">↑</span></a>
+      </div>
+      <p class="close__word" aria-hidden="true">Unbound</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4"><a class="nav__logo" href="#top"><img src="icon.svg" width="32" height="32" alt="">Unbound</a></div>
+        <div class="span-2 footer__col"><h3>Engine</h3><ul><li><a href="#workflow">Workflow</a></li><li><a href="#compatibility">Compatibility</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Developers</h3><ul><li><a href="https://github.com/ShayperCool/unbound#use">Docs</a></li><li><a href="https://github.com/ShayperCool/unbound#interactive-edit-mode--mcp-setup">MCP setup</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Project</h3><ul><li><a href="https://github.com/ShayperCool/unbound">GitHub</a></li><li><a href="https://github.com/ShayperCool/unbound/issues">Issues</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Downloads</h3><ul><li><a href="https://github.com/ShayperCool/unbound/releases">Releases</a></li><li><a href="https://github.com/ShayperCool/unbound-showcase">Demo project</a></li></ul></div>
+      </div>
+      <div class="footer__legal"><span>© 2026 Unbound</span><a href="https://github.com/ShayperCool/unbound/blob/main/LICENSE">MIT License</a><span>Unbound is independent of Unity Technologies.</span></div>
+    </div>
+  </div>
+</footer>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+<script type="module" src="site.js"></script>
+</body>
+</html>
