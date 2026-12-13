@@ -172,6 +172,7 @@ main #engine { min-height: 100svh; padding-block: var(--padt) var(--padb); align
 .install-steps { display: grid; align-content: start; gap: 28px; }
 .install-steps h3 { margin-bottom: 12px; }
 #compatibility { background: var(--p-surface); }
+#support { hyphens: none; text-wrap: balance; }
 #compatibility .faq { display: grid; align-content: space-between; }
 #compatibility .faq__item { gap: 6px; padding-block: 14px; }
 #compatibility .faq__item:first-child { padding-top: 0; }
