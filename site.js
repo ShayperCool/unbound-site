@@ -46,7 +46,15 @@ for (const snippet of document.querySelectorAll('.snippet')) {
   snippet.append(button);
 }
 
-// Follow the section at the top of the reading area, including hash navigation.
+const tablist = document.querySelector('.command-list');
+const layout = matchMedia('(min-width: 1024px)');
+function alignTabs() {
+  tablist.setAttribute('aria-orientation', layout.matches ? 'vertical' : 'horizontal');
+}
+layout.addEventListener('change', alignTabs);
+alignTabs();
+
+// Highlight the section occupying most of the viewport, including after hash navigation.
 const navLinks = [...document.querySelectorAll('.nav__links a[href^="#"]')];
 const observer = new IntersectionObserver(entries => {
   for (const entry of entries) {

@@ -20,6 +20,7 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/hostgrotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/system.css">
+  <link rel="stylesheet" href="assets/ui/base.css">
   <link rel="stylesheet" href="assets/ui/cards.css">
   <link rel="stylesheet" href="assets/motion/motion.css">
   <link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
@@ -63,7 +64,7 @@
         <h1 id="intro">A game engine for Unity projects</h1>
         <p class="hero__lead">Unbound is an open-source runtime for Unity 6. Play your game from source without opening the Editor or building a player.</p>
         <div class="btn-row">
-          <a class="btn btn--primary" href="#install">Get Unbound <span aria-hidden="true">↓</span></a>
+          <a class="btn btn--primary" href="#install">Get Unbound</a>
           <a class="btn btn--secondary" href="https://github.com/ShayperCool/unbound"><img data-icon="github" src="assets/icons/github.svg" width="19" height="19" alt="">View on GitHub</a>
         </div>
       </div>
@@ -92,21 +93,21 @@
   <section class="section" id="workflow" aria-labelledby="workflow-title">
     <div class="wrap">
       <div class="grid">
-        <h2 class="span-5" id="workflow-title">The CLI workflow</h2>
+        <h2 class="span-5" id="workflow-title">Unbound CLI workflow</h2>
         <p class="t-lead span-6 start-7">Run these commands in the root of your Unity project. Unbound reads scenes, prefabs and .meta files, resolves packages and compiles C# scripts.</p>
       </div>
-      <div class="app frame fill" aria-label="Unbound command guide" role="group">
-        <div class="command-list" role="tablist" aria-label="Workflow commands">
+      <div class="ui ui-panel app frame fill" aria-label="Unbound command guide" role="group">
+        <div class="app__pane app__pane--list command-list" role="tablist" aria-orientation="vertical" aria-label="Workflow commands">
           <button type="button" role="tab" id="cmd-run" aria-selected="true" aria-controls="pane-run"><span>Run</span><small>Play with hot reload</small></button>
           <button type="button" role="tab" id="cmd-edit" aria-selected="false" aria-controls="pane-edit"><span>Edit</span><small>Work in the scene view</small></button>
           <button type="button" role="tab" id="cmd-mcp" aria-selected="false" aria-controls="pane-mcp"><span>MCP</span><small>Connect an AI agent</small></button>
           <button type="button" role="tab" id="cmd-test" aria-selected="false" aria-controls="pane-test"><span>Test</span><small>Run tests in CI</small></button>
           <button type="button" role="tab" id="cmd-check" aria-selected="false" aria-controls="pane-check"><span>Check</span><small>Find compatibility gaps</small></button>
         </div>
-        <div class="terminal">
+        <div class="app__pane app__pane--open terminal">
           <div class="terminal-top"><span aria-hidden="true">›_</span> Terminal <span class="terminal-path">~/projects/my-game</span></div>
           <div role="tabpanel" id="pane-run" aria-labelledby="cmd-run">
-            <h3>Play from source</h3>
+            <h3>Run your game</h3>
             <p>Start in your project folder. Unbound opens the first scene in Build Settings and reloads C# scripts and assets as you edit them.</p>
             <div class="snippet"><code>unbound run -p .</code></div>
             <p>To start in a specific scene, pass its path from the project root.</p>
@@ -182,7 +183,7 @@
           <a class="link" href="https://github.com/ShayperCool/unbound/releases/latest">Download a release archive</a>
         </div>
         <div class="span-6 start-7 install-steps">
-          <div><h3>Install the CLI</h3><div class="snippet"><code>curl -fsSL https://raw.githubusercontent.com/ShayperCool/unbound/main/install.sh | sh</code></div></div>
+          <div><h3>Install Unbound</h3><div class="snippet"><code>curl -fsSL https://raw.githubusercontent.com/ShayperCool/unbound/main/install.sh | sh</code></div></div>
           <div><h3>Run your project</h3><div class="snippet"><code>unbound run -p ~/projects/my-game</code></div></div>
           <p>Replace the path with your Unity project folder. <a class="inline-link" href="https://github.com/ShayperCool/unbound-showcase">Try the demo project</a></p>
         </div>
@@ -193,16 +194,16 @@
   <section class="section" id="compatibility" aria-labelledby="support">
     <div class="wrap"><div class="grid">
       <div class="span-5 stack-5">
-        <h2 id="support">Unity compatibility</h2>
+        <h2 id="support">Unity compatibility FAQ</h2>
         <p class="t-lead">Unbound targets Unity 6.0 and uses 6000.0.71f1 as its reference. Some editor APIs are still stubs.</p>
-        <a class="link" href="https://github.com/ShayperCool/unbound/blob/main/docs/COMPATIBILITY_GAPS.md">See known gaps</a>
+        <a class="link" href="https://github.com/ShayperCool/unbound/blob/main/docs/COMPATIBILITY_GAPS.md"><img data-icon="github" width="24" height="24" src="assets/icons/github.svg" alt="">See known gaps on GitHub</a>
       </div>
       <div class="faq span-6 start-7">
         <div class="faq__item"><h3>Do I need the Unity Editor installed?</h3><p>No. Unbound uses files from a Hub installation or asks to download a Unity archive once. Allow several GB. Unity’s terms apply.</p></div>
-        <div class="faq__item"><h3>Which render pipelines work?</h3><p>The Built-in Render Pipeline and URP 17 work. HDRP is unsupported.</p></div>
+        <div class="faq__item"><h3>Which Unity pipelines work?</h3><p>The Built-in Render Pipeline and URP 17 work. HDRP is unsupported.</p></div>
         <div class="faq__item"><h3>Can I reopen the project in Unity?</h3><p>Yes. Unbound saves Unity scenes and prefabs and keeps its cache in <code>Library/Unbound</code>.</p></div>
         <div class="faq__item"><h3>How do I check my project?</h3><p>Run <code>unbound doctor -p .</code> for content and <code>unbound api-gaps -p .</code> for missing APIs.</p></div>
-        <div class="faq__item"><h3>Can I run tests on CI?</h3><p>Yes. The CLI runs Unity Test Framework tests and writes NUnit XML results.</p></div>
+        <div class="faq__item"><h3>Can I run Unity tests in CI?</h3><p>Yes. The CLI runs Unity Test Framework tests and writes NUnit XML results.</p></div>
       </div>
     </div></div>
   </section>
@@ -212,7 +213,7 @@
     <div class="closing__cta close--word">
       <div class="section-head--split">
         <div><h2>Run your first scene</h2></div>
-        <a class="btn btn--primary" href="#install">Get Unbound <span aria-hidden="true">↑</span></a>
+        <a class="btn btn--primary" href="#install">Get Unbound</a>
       </div>
       <p class="close__word" aria-hidden="true">Unbound</p>
     </div>

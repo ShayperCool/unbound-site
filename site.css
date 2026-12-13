@@ -28,14 +28,13 @@
 [data-icon="github"] { filter: brightness(0) invert(1); }
 .inline-link { color: var(--p-action); text-decoration: underline; text-underline-offset: 3px; }
 .inline-link:hover { color: white; }
-.nav__logo img { box-shadow: 0 0 0 1px #ffffff2b; }
 .nav .nav__link[aria-current] { color: var(--p-accent); }
 .nav__logo { font-weight: 620; letter-spacing: -.045em; font-size: 24px; }
-.nav__logo img { height: 32px; border-radius: var(--r-md); }
+.nav__logo img { height: 32px; border-radius: var(--r-md); box-shadow: 0 0 0 1px #ffffff2b; }
 .nav__actions .nav__link { display: inline-flex; gap: 7px; }
 .nav__link span { margin-left: 4px; }
 .btn { gap: 10px; }
-.btn span { font-size: 1.15em; }
+html[data-buttons="tonal"] .btn-row .btn--secondary { border-color: #465268; }
 a.link { color: var(--p-accent); }
 code, .terminal-path { font-family: var(--font-mono); font-size: .88em; }
 p code { white-space: normal; overflow-wrap: anywhere; }
@@ -99,8 +98,9 @@ p code { white-space: normal; overflow-wrap: anywhere; }
 
 /* The two panes share a single frame. The terminal keeps commands selectable at every width. */
 #workflow .wrap { gap: var(--head-gap); }
-#workflow .t-lead, .stack-5 p.t-lead { max-width: 48ch; color: #b5c0d1; }
+#workflow .t-lead, .stack-5 p.t-lead { color: #b5c0d1; }
 .app.frame::before { content: none; }
+.ui.app { font: inherit; color: var(--ink); letter-spacing: inherit; }
 .app {
   padding: 0; align-items: stretch;
   display: grid; grid-template-columns: minmax(250px, 1fr) minmax(0, 2.35fr);
@@ -116,7 +116,7 @@ p code { white-space: normal; overflow-wrap: anywhere; }
 .command-list button:last-child { border-bottom: none; }
 .command-list small { color: #a6b4c9; font-size: 15px; font-weight: 400; letter-spacing: 0; }
 .command-list button:hover { background: #1b293d; }
-.command-list button[aria-selected="true"] { color: var(--p-action); background: #182e46; box-shadow: inset 3px 0 var(--p-action); }
+.command-list button[aria-selected="true"] { color: var(--p-action); background: #132135; box-shadow: inset 3px 0 var(--p-action); }
 .command-list button[aria-selected="true"] small { color: #c2ddff; }
 .command-list button:focus-visible { outline-offset: -4px; }
 .terminal {
@@ -131,7 +131,7 @@ p code { white-space: normal; overflow-wrap: anywhere; }
   display: flex; flex-direction: column; justify-content: center; align-items: stretch;
   gap: clamp(12px, 2svh, 22px); padding: 24px var(--inset);
 }
-.terminal h3 { color: white; font-size: clamp(24px, 2.4vw, 34px); }
+.terminal h3, .setup h3 { font-size: var(--t-lead); font-weight: 560; }
 .terminal p { font-size: clamp(16px, 1.25vw, 18px); color: #c8d1e0; max-width: 64ch; }
 .snippet {
   display: flex; align-items: center; gap: 12px; padding: 7px 7px 7px 20px;
@@ -169,7 +169,7 @@ main #engine { min-height: 100svh; padding-block: var(--padt) var(--padb); align
 #compatibility .faq__item:first-child { padding-top: 0; }
 #compatibility .faq p { color: #c0cbdb; }
 .closing__cta { container-type: inline-size; }
-.close__word { color: var(--ink); font-size: 24cqw; text-align: center; letter-spacing: -.041em; overflow: visible; margin-block: auto; }
+.close__word { color: var(--ink); font-size: 25.8cqw; text-align: left; letter-spacing: -.041em; overflow: visible; margin-block: auto; }
 
 @media (max-height: 800px) and (min-width: 640px) {
   .hero--centred { --hgap: 18px; --hpadb: 24px; }
@@ -195,7 +195,7 @@ main #engine { min-height: 100svh; padding-block: var(--padt) var(--padb); align
   #workflow .app { grid-template-columns: 100%; grid-template-rows: auto 1fr; min-height: max-content; flex-basis: auto; }
   .command-list { grid-template-columns: repeat(5, 1fr); grid-template-rows: auto; }
   .command-list button { padding: 16px 0; justify-items: center; border: 0; font-size: 17px; min-height: 48px; }
-  .command-list button[aria-selected="true"] { box-shadow: inset 0 -3px var(--p-action); }
+  .command-list button[aria-selected="true"] { background: transparent; box-shadow: inset 0 -3px var(--p-action); }
   .command-list small { display: none; }
   .terminal { --inset: 32px; border-radius: 0 0 var(--r-lg) var(--r-lg); }
   .terminal [role="tabpanel"]:not([hidden]) { padding-block: 32px; gap: 24px; }
@@ -234,11 +234,13 @@ main #engine { min-height: 100svh; padding-block: var(--padt) var(--padb); align
   #install-title { font-size: 14vw; }
   .setup { margin-top: 34px; row-gap: 36px; }
   #compatibility .faq__item { padding-block: 10px; gap: 4px; }
-  footer .close__word { font-size: 24cqw; }
+  footer .close__word { font-size: 25.8cqw; }
 }
 @media (max-width: 359px) {
   .terminal-top .terminal-path { display: none; }
   .terminal { --inset: 12px; }
+  .nav__logo { font-size: 18px; gap: 5px; }
+  .nav__logo img { height: 25px; }
 }
 
 .footer.closing { --muted: #aab6cc; background: var(--p-bg); }
@@ -246,13 +248,19 @@ main #engine { min-height: 100svh; padding-block: var(--padt) var(--padb); align
 .footer .footer__legal { align-items: center; }
 #engine .diagram { border: 1px solid #283449; }
 #engine .dg-node--core img { border-radius: 4px; }
-#engine .dg-cap { overflow: visible; }
+#engine .dg-node--tile {
+  width: clamp(64px, 19vw, 84px); height: 60px; flex-direction: column; gap: 4px;
+}
+#engine .dg-node--tile .dg-cap { position: static; translate: none; white-space: nowrap; color: var(--ink); }
+#engine .dg-node--tile .dg-cap__l { font-size: 11px; }
+#engine .dg { --dg-line: #435773; }
+#compatibility .link { transition: none; }
 @media (max-width: 639px) {
   .footer.closing .grid { row-gap: 22px; }
   .footer.closing .footer__col h3 { margin-bottom: 2px; }
   .footer .footer__legal { gap: 8px 12px; }
   #install .stack-5 > * + * { margin-top: 16px; }
   .hero--centred .btn-row .btn--secondary { text-decoration: none; }
-  .diagram .dg .dg-cap { font-size: 11px; }
+
   #engine .rows p { font-size: 15px; }
 }
