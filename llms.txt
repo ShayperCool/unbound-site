@@ -1,14 +1,16 @@
 # Unbound Engine
 
-> Unbound is an independent, MIT-licensed game engine and editor for existing Unity 6.0 projects. It reads scenes, prefabs, packages, metadata and C# source directly. Its Rust runtime hosts C# on CoreCLR.
+> Unbound is an independent, MIT-licensed drop-in replacement for Unity 6.0 projects. Open existing scenes, prefabs, packages, metadata and C# scripts directly, swap `com.unity.*` dependencies for 61 MIT-licensed clean-room `com.unbound.*` packages, and ship commercial desktop and mobile games without bundling Unity binaries or Unity's runtime. Its Rust runtime hosts C# on CoreCLR.
 
-The Unity Editor can stay closed. Unbound needs .NET 10 and files from the matching Unity installation or archive. Unity’s terms apply to those files. Check compatibility before editing a project. Opening a project can generate missing .meta files and a package lock.
+Editor and Hub run on Linux x86_64, macOS Apple Silicon and Windows x86_64. Game builds target Linux (x86_64 standalone), macOS (Apple Silicon app), Windows (x86_64 standalone), Android (arm64-v8a / x86_64, APK and AAB) and iOS (arm64 device and simulator, Xcode and IPA).
 
-Unbound v6.0.2 targets the 6000.0 release family. The reference editor is 6000.0.71f1. Built-in rendering and URP 17 are supported. Support for HDRP is not planned. Some UnityEditor APIs are stubs. Unbound imports FBX, OBJ and Collada (.dae) models directly and .blend files through Blender. The presence of a reference capture does not establish a passing test.
+The Unity Editor can stay closed. Unbound needs .NET 10 and files from the matching Unity installation or archive for editor import reference. Unity's terms apply to those reference files. For commercial shipping without Unity binaries, replace `com.unity.*` packages with `com.unbound.*` packages from `https://github.com/ShayperCool/unbound-packages`. Check compatibility before editing a project. Opening a project can generate missing .meta files and a package lock.
+
+Unbound targets the Unity 6000.0 release family with 6000.0.71f1 as its reference editor. Built-in rendering and URP 17 are supported. Support for HDRP is not planned. Some UnityEditor APIs are stubs. Unbound imports FBX, OBJ and Collada (.dae) models directly and .blend files through Blender. The presence of a reference capture does not establish a passing test.
 
 ## Guides
 
-- [Unbound Engine](https://unboundengine.dev/): Installation for Linux x86_64, Windows x86_64 and Apple silicon Macs, editor workflow and sample video.
+- [Unbound Engine](https://unboundengine.dev/): Drop-in Unity 6 replacement, supported desktop and mobile platforms, OS-aware Unbound Hub downloads, workflow and sample video.
 - [Run a Unity project without the Unity Editor](https://unboundengine.dev/run-unity-project-without-unity/): Prerequisites, Hub, CLI, scene selection and reopening a saved change in Unity.
 - [Unity API and package compatibility](https://unboundengine.dev/unity-compatibility/): Feature status, known gaps, project diagnostics and a worked example.
 - [Compatibility JSON](https://unboundengine.dev/compatibility.json): Versioned feature scope and sources.
@@ -18,6 +20,7 @@ Unbound v6.0.2 targets the 6000.0 release family. The reference editor is 6000.0
 ## Source and references
 
 - [Repository and CLI](https://github.com/ShayperCool/unbound): Source code, build instructions, licensing and command reference.
+- [Clean-room com.unbound.* packages](https://github.com/ShayperCool/unbound-packages): 61 MIT-licensed replacement packages for `com.unity.*` dependencies.
 - [Release downloads](https://github.com/ShayperCool/unbound/releases/latest): Platform archives and checksums.
 - [Skybell](https://github.com/ShayperCool/unbound-showcase): An open-source sample project for both editors.
 - [MCP tools](https://github.com/ShayperCool/unbound/blob/v6.0.2/docs/EDIT_MCP.md): Tools and editor operations.

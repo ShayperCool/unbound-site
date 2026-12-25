@@ -32,6 +32,18 @@
 .inline-link:hover { color: white; }
 .nav__logo { font-weight: 620; letter-spacing: -.045em; font-size: 24px; }
 .github-mark { display: inline-block; width: 19px; height: 19px; background: url("assets/icons/github.svg") center / contain no-repeat; filter: brightness(0) invert(1); }
+.platform-icon {
+  display: inline-block; width: 19px; height: 19px; flex: none;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+.platform-icon--download { --icon: url("assets/icons/ui-download.svg"); }
+.platform-icon--linux { --icon: url("assets/icons/linux.svg"); }
+.platform-icon--macos { --icon: url("assets/icons/apple.svg"); }
+.platform-icon--windows { --icon: url("assets/icons/microsoft-windows-icon.svg"); -webkit-mask-size: 82%; mask-size: 82%; }
+.platform-icon--android { --icon: url("assets/icons/android.svg"); width: 22px; }
+.platform-icon--ios { --icon: url("assets/icons/apple.svg"); }
 .brand-mark { height: 32px; aspect-ratio: 1; background: url("icon.svg") center / contain no-repeat; border-radius: var(--r-md); box-shadow: 0 0 0 1px #ffffff2b; }
 .nav__actions .nav__link { display: inline-flex; gap: 7px; }
 .nav__link span { margin-left: 4px; }
@@ -61,6 +73,19 @@ p code { white-space: normal; overflow-wrap: anywhere; }
 }
 .hero--centred .btn-row { margin-top: 8px; }
 .hero--centred .btn { min-height: 48px; padding-inline: 22px; }
+.download-alts {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px;
+  margin-top: 4px; font-size: var(--t-small); color: #96a4ba;
+}
+.download-alts--left { justify-content: flex-start; margin-top: 12px; }
+.download-alts a {
+  color: #cedaea; text-decoration: underline; text-decoration-color: #465772;
+  text-underline-offset: 3px;
+}
+.download-alts a:hover, .download-alts a:focus-visible { color: var(--p-accent); text-decoration-color: var(--p-accent); }
+.download-alts a[hidden] { display: none; }
+.install-cta { display: flex; flex-direction: column; align-items: flex-start; }
+.install-cta .btn { min-height: 48px; padding-inline: 22px; }
 .release {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
   font-size: var(--t-small); font-weight: 500; color: #cedaea;
@@ -173,6 +198,35 @@ p code { white-space: normal; overflow-wrap: anywhere; }
   color: white; border: 1px solid #7891bb; border-radius: var(--r-sm); white-space: nowrap; font-size: 14px;
 }
 
+/* Platforms matrix. */
+#platforms { background: var(--p-surface); }
+#platforms .stack-5 p { color: #c0cbdb; }
+.platform-board {
+  display: grid; border: 1px solid #2c374b; border-radius: var(--r-lg);
+  background: #0e141f; overflow: hidden;
+  box-shadow: 0 14px 50px -28px #0f255645;
+}
+.platform-group + .platform-group { border-top: 1px solid #2c374b; }
+.platform-group__head {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px;
+  padding: 16px clamp(18px, 2.2vw, 28px); background: #141c29; border-bottom: 1px solid #293246;
+}
+.platform-group__head h3 { font-size: 18px; font-weight: 560; letter-spacing: -.015em; color: var(--ink); }
+.platform-group__head span { font-size: 14px; color: #9aa8bf; }
+.platform-list { display: grid; margin: 0; padding: 0; list-style: none; }
+.platform-item {
+  display: grid; grid-template-columns: 28px minmax(88px, auto) 1fr; align-items: center; gap: 14px;
+  padding: 13px clamp(18px, 2.2vw, 28px); border-bottom: 1px solid #1e2738;
+}
+.platform-item:last-child { border-bottom: none; }
+.platform-item .platform-icon { justify-self: center; color: #cedaea; width: 20px; height: 20px; }
+.platform-item .platform-icon--android { width: 22px; }
+.platform-item__name { font-size: 17px; font-weight: 540; color: var(--ink); }
+.platform-item__spec {
+  justify-self: end; text-align: right; font-family: var(--font-mono); font-size: 13px;
+  color: #a4b4cc; line-height: 1.4;
+}
+
 /* Runtime, installation and support. */
 #engine { background-color: #0e1420; }
 #engine li { grid-template-columns: 1fr; padding-block: 16px; }
@@ -180,6 +234,7 @@ p code { white-space: normal; overflow-wrap: anywhere; }
 .diagram { position: relative; background: #0b1220cc; border-radius: var(--r-lg); min-height: 420px; }
 .diagram .dg { position: absolute; inset: 0; height: 100%; background: radial-gradient(#28364b 0.9px, transparent 1px) 50% 50% / 19px 19px; }
 #install-title { font-size: clamp(48px, 5.3vw, 76px); letter-spacing: -.048em; max-width: 100%; }
+#install p code { white-space: nowrap; }
 .setup { align-items: center; }
 .install-steps { display: grid; align-content: start; gap: 28px; }
 .install-steps h3 { margin-bottom: 12px; }
@@ -238,6 +293,14 @@ footer.closing > .wrap { grid-template-rows: auto auto; row-gap: clamp(32px, 4vw
   .diagram { min-height: 304px; }
   #engine .stack-5 > * + *, #compatibility .stack-5 > * + * { margin-top: 10px; }
   #engine li { padding-block: 6px; }
+  .platform-group__head { padding: 14px 16px; }
+  .platform-item {
+    grid-template-columns: 24px 1fr; grid-template-rows: auto auto; gap: 2px 12px;
+    padding: 12px 16px;
+  }
+  .platform-item .platform-icon { grid-row: 1 / span 2; }
+  .platform-item__spec { grid-column: 2; justify-self: start; text-align: left; font-size: 12.5px; }
+  .install-cta .btn { width: 100%; }
   #install-title { font-size: 14vw; }
   #compatibility .faq__item { padding-block: 10px; gap: 4px; }
 }

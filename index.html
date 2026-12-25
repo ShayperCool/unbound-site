@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="page-type" content="software">
   <meta name="site-kind" content="software">
-  <title>Unbound Engine — Open-source game engine for Unity 6 projects</title>
-  <meta name="description" content="Open, edit and run Unity 6.0 projects without launching the Unity Editor. Keep your scenes, prefabs and C# scripts. Get Unbound Engine for Linux, Windows or macOS.">
+  <title>Unbound Engine: Open-source drop-in replacement for Unity 6 projects</title>
+  <meta name="description" content="Drop-in open-source replacement for Unity 6.0 projects. Edit on Linux, macOS or Windows, replace com.unity.* with MIT com.unbound.* packages, and ship native desktop and mobile games.">
   <link rel="canonical" href="https://unboundengine.dev/">
   <meta property="og:site_name" content="Unbound Engine">
-  <meta property="og:title" content="Unbound Engine — Open-source game engine for Unity 6 projects">
-  <meta property="og:description" content="Open, edit and run Unity 6.0 projects without launching the Unity Editor. Keep your scenes, prefabs and C# scripts. Get Unbound Engine for Linux, Windows or macOS.">
+  <meta property="og:title" content="Unbound Engine: Open-source drop-in replacement for Unity 6 projects">
+  <meta property="og:description" content="Drop-in open-source replacement for Unity 6.0 projects. Edit on Linux, macOS or Windows, replace com.unity.* with MIT com.unbound.* packages, and ship native desktop and mobile games.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://unboundengine.dev/">
   <meta property="og:image" content="https://unboundengine.dev/share.jpg">
@@ -33,7 +33,7 @@
       "@type": "WebPage",
       "@id": "https://unboundengine.dev/#page",
       "url": "https://unboundengine.dev/",
-      "name": "Unbound Engine — Open-source game engine for Unity 6 projects",
+      "name": "Unbound Engine: Open-source drop-in replacement for Unity 6 projects",
       "isPartOf": {
         "@id": "https://unboundengine.dev/#website"
       },
@@ -47,12 +47,14 @@
       "name": "Unbound Engine",
       "alternateName": "Unbound",
       "url": "https://unboundengine.dev/",
-      "description": "Open, edit and run Unity 6.0 projects without launching the Unity Editor. Keep your scenes, prefabs and C# scripts. Get Unbound Engine for Linux, Windows or macOS.",
+      "description": "Drop-in open-source replacement for Unity 6.0 projects. Edit on Linux, macOS or Windows, replace com.unity.* with MIT com.unbound.* packages, and ship native desktop and mobile games.",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": [
         "Linux x86_64",
+        "macOS arm64",
         "Windows x86_64",
-        "macOS arm64"
+        "Android",
+        "iOS"
       ],
       "softwareRequirements": ".NET 10 runtime and Unity reference files for the project version",
       "license": "https://github.com/ShayperCool/unbound/blob/main/LICENSE",
@@ -110,6 +112,7 @@
     <a class="nav__logo" href="#top"><span class="brand-mark" aria-hidden="true"></span>Unbound</a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="#workflow">Workflow</a></div>
+      <div class="nav__item"><a class="nav__link" href="#platforms">Platforms</a></div>
       <div class="nav__item"><a class="nav__link" href="#engine">Engine</a></div>
       <div class="nav__item"><a class="nav__link" href="#compatibility">Compatibility</a></div>
       <div class="nav__item"><a class="nav__link" href="/run-unity-project-without-unity/">Guides</a></div>
@@ -128,12 +131,19 @@
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
         <a class="release" href="https://github.com/ShayperCool/unbound/releases/latest"><span>MIT License</span> Latest release <span aria-hidden="true">→</span></a>
-        <h1 id="intro">Work on your game without Unity</h1>
-        <p class="hero__lead">Unbound Engine is an open-source game engine and editor for Unity 6.0 projects. Edit scenes, tweak prefabs and hot reload C# as you work.</p>
+        <h1 id="intro">Drop-in replacement for Unity 6</h1>
+        <p class="hero__lead">Open existing Unity 6.0 projects as-is, swap Unity packages for 61 MIT-licensed <code>com.unbound.*</code> replacements, and ship commercial games without Unity's runtime.</p>
         <div class="btn-row">
-          <a class="btn btn--primary" href="#install">Get Unbound</a>
+          <a class="btn btn--primary btn--hub" href="https://github.com/ShayperCool/unbound/releases/latest" data-hub-primary><span class="platform-icon platform-icon--download" data-hub-icon aria-hidden="true"></span><span data-hub-label>Download Unbound Hub</span></a>
           <a class="btn btn--secondary" href="https://github.com/ShayperCool/unbound"><span class="github-mark" aria-hidden="true"></span>View on GitHub</a>
         </div>
+        <p class="download-alts" data-hub-alts>
+          <span>Also for</span>
+          <a href="https://github.com/ShayperCool/unbound/releases/latest" data-hub-os="linux-x86_64">Linux</a>
+          <a href="https://github.com/ShayperCool/unbound/releases/latest" data-hub-os="macos-arm64">macOS</a>
+          <a href="https://github.com/ShayperCool/unbound/releases/latest" data-hub-os="windows-x86_64">Windows</a>
+          <a href="https://github.com/ShayperCool/unbound/releases">All releases</a>
+        </p>
       </div>
       <div class="hero__window" id="showreel">
         <a class="showcase" href="media/unbound-unity-skybell.mp4" aria-label="Watch One scene, two editors. Unity to Unbound and back, 1 minute 20 seconds" aria-haspopup="dialog">
@@ -212,7 +222,7 @@
         </div>
       </div>
       <div id="gui-guide" class="workflow-view" role="tabpanel" aria-labelledby="mode-gui">
-        <p class="t-lead">Run <code>unbound edit --hub</code> to launch Unbound Hub. Add a Unity project once, then open it from the Projects list.</p>
+        <p class="t-lead">Run <code>unbound</code> or start <code>unbound-hub</code> directly to open Unbound Hub. Add a Unity project once, then open it from the Projects list.</p>
         <div class="ui ui-panel app frame gallery" role="group" aria-label="Open a Unity project in Unbound Hub">
           <div class="command-list steps" role="tablist" aria-label="Hub steps">
             <button type="button" role="tab" id="step-pick" aria-selected="true" aria-controls="gui-pick"><span>Add from Disk</span><small>Select the folder with Assets and ProjectSettings, then click Add Project.</small></button>
@@ -243,6 +253,79 @@
         </div>
       </div>
       <a class="link" href="/run-unity-project-without-unity/">Run an existing Unity project</a>
+    </div>
+  </section>
+
+  <section class="section" id="platforms" aria-labelledby="platforms-title">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-5">
+          <h2 id="platforms-title">Supported platforms</h2>
+          <p class="t-lead">Edit Unity 6 projects on Linux, macOS or Windows, then export native builds for desktop and mobile without Unity's runtime.</p>
+          <p>Replace <code>com.unity.*</code> dependencies with 61 MIT-licensed clean-room <code>com.unbound.*</code> packages so commercial builds ship legally with no Unity binaries bundled.</p>
+          <a class="link" href="https://github.com/ShayperCool/unbound-packages">Browse 61 com.unbound.* packages</a>
+        </div>
+        <div class="span-6 start-7">
+          <div class="platform-board">
+            <div class="platform-group">
+              <div class="platform-group__head">
+                <h3>Editor &amp; Hub</h3>
+                <span>Desktop editor, project manager and CLI</span>
+              </div>
+              <ul class="platform-list" aria-label="Editor and Hub platforms">
+                <li class="platform-item">
+                  <span class="platform-icon platform-icon--linux" aria-hidden="true"></span>
+                  <span class="platform-item__name">Linux</span>
+                  <span class="platform-item__spec">x86_64</span>
+                </li>
+                <li class="platform-item">
+                  <span class="platform-icon platform-icon--macos" aria-hidden="true"></span>
+                  <span class="platform-item__name">macOS</span>
+                  <span class="platform-item__spec">Apple Silicon</span>
+                </li>
+                <li class="platform-item">
+                  <span class="platform-icon platform-icon--windows" aria-hidden="true"></span>
+                  <span class="platform-item__name">Windows</span>
+                  <span class="platform-item__spec">x86_64</span>
+                </li>
+              </ul>
+            </div>
+            <div class="platform-group">
+              <div class="platform-group__head">
+                <h3>Game builds</h3>
+                <span>Native desktop and mobile shipping targets</span>
+              </div>
+              <ul class="platform-list" aria-label="Game build shipping targets">
+                <li class="platform-item">
+                  <span class="platform-icon platform-icon--linux" aria-hidden="true"></span>
+                  <span class="platform-item__name">Linux</span>
+                  <span class="platform-item__spec">x86_64 standalone</span>
+                </li>
+                <li class="platform-item">
+                  <span class="platform-icon platform-icon--macos" aria-hidden="true"></span>
+                  <span class="platform-item__name">macOS</span>
+                  <span class="platform-item__spec">Apple Silicon app</span>
+                </li>
+                <li class="platform-item">
+                  <span class="platform-icon platform-icon--windows" aria-hidden="true"></span>
+                  <span class="platform-item__name">Windows</span>
+                  <span class="platform-item__spec">x86_64 standalone</span>
+                </li>
+                <li class="platform-item">
+                  <span class="platform-icon platform-icon--android" aria-hidden="true"></span>
+                  <span class="platform-item__name">Android</span>
+                  <span class="platform-item__spec">arm64-v8a / x86_64 · APK, AAB</span>
+                </li>
+                <li class="platform-item">
+                  <span class="platform-icon platform-icon--ios" aria-hidden="true"></span>
+                  <span class="platform-item__name">iOS</span>
+                  <span class="platform-item__spec">arm64 device &amp; simulator · Xcode, IPA</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -279,15 +362,24 @@
       <div class="grid setup">
         <div class="span-5 stack-5">
           <h2 class="mo-la__type" id="install-title">Get Unbound</h2>
-          <p class="t-lead">Install the <a class="inline-link" href="https://dotnet.microsoft.com/en-us/download/dotnet/10.0">.NET 10 runtime</a> on your machine.</p>
-          <p>Use the shell installer on Linux x86_64 or Apple silicon Macs. On Windows x86_64, extract the release ZIP.</p>
-          <p>Add <code>~/.local/bin</code> to your PATH after running the installer.</p>
-          <a class="link" href="https://github.com/ShayperCool/unbound/releases/latest">Download a release archive</a>
+          <p class="t-lead">Download Unbound Hub for your OS, or install the CLI and Hub together. Opening a project requires the <a class="inline-link" href="https://dotnet.microsoft.com/en-us/download/dotnet/10.0">.NET 10 runtime</a>.</p>
+          <div class="install-cta">
+            <a class="btn btn--primary btn--hub" href="https://github.com/ShayperCool/unbound/releases/latest" data-hub-primary><span class="platform-icon platform-icon--download" data-hub-icon aria-hidden="true"></span><span data-hub-label>Download Unbound Hub</span></a>
+            <p class="download-alts download-alts--left" data-hub-alts>
+              <span>Also for</span>
+              <a href="https://github.com/ShayperCool/unbound/releases/latest" data-hub-os="linux-x86_64">Linux</a>
+              <a href="https://github.com/ShayperCool/unbound/releases/latest" data-hub-os="macos-arm64">macOS</a>
+              <a href="https://github.com/ShayperCool/unbound/releases/latest" data-hub-os="windows-x86_64">Windows</a>
+              <a href="https://github.com/ShayperCool/unbound/releases">All releases</a>
+            </p>
+          </div>
+          <p>On Windows x86_64, extract the release ZIP and start <code>bin\unbound-hub.exe</code>. On Linux or macOS, add <code>~/.local/bin</code> to your PATH after running the shell installer.</p>
+          <a class="link" href="https://github.com/ShayperCool/unbound-packages">Browse MIT com.unbound.* packages</a>
         </div>
         <div class="span-6 start-7 install-steps">
           <div><h3>Install Unbound on Linux or macOS</h3><div class="snippet"><code>curl -fsSL https://raw.githubusercontent.com/ShayperCool/unbound/main/install.sh | sh</code></div></div>
-          <div><h3>Open Unbound Hub</h3><div class="snippet"><code>unbound edit --hub</code></div></div>
-          <p>Choose <strong>Add from Disk</strong> and select your Unity project folder. <a class="inline-link" href="https://github.com/ShayperCool/unbound-showcase">Try the demo project</a></p>
+          <div><h3>Open Unbound Hub</h3><div class="snippet"><code>unbound</code></div></div>
+          <p>Or start <code>unbound-hub</code> directly from the extracted archive. Choose <strong>Add from Disk</strong> and select your Unity project folder. <a class="inline-link" href="https://github.com/ShayperCool/unbound-showcase">Try the demo project</a></p>
         </div>
       </div>
     </div>
@@ -304,6 +396,7 @@
         <div class="faq__item"><h3>Do I need the Unity Editor installed?</h3><p>No. Unbound uses files from a Hub installation or asks to download a Unity archive once. Allow several GB. Unity’s terms apply.</p></div>
         <div class="faq__item"><h3>Which Unity pipelines work?</h3><p>The Built-in Render Pipeline and URP 17 work. Support for HDRP is not planned.</p></div>
         <div class="faq__item"><h3>Can I reopen the project in Unity?</h3><p>Yes. Unbound saves Unity scenes and prefabs and keeps its cache in <code>Library/Unbound</code>.</p></div>
+        <div class="faq__item"><h3>Can I ship commercial games legally?</h3><p>Yes. Unbound is MIT-licensed. Replace <code>com.unity.*</code> dependencies with the 61 MIT-licensed clean-room <a class="inline-link" href="https://github.com/ShayperCool/unbound-packages">com.unbound.* packages</a> to build and ship native desktop and mobile games without bundling Unity binaries or Unity's runtime.</p></div>
         <div class="faq__item"><h3>How do I check my project?</h3><p>Run <code>unbound doctor -p .</code> for content and <code>unbound api-gaps -p .</code> for missing APIs.</p></div>
         <div class="faq__item"><h3>Can I run Unity tests in CI?</h3><p>Yes. The CLI runs Unity Test Framework tests and writes NUnit XML results.</p></div>
       </div>
@@ -322,9 +415,9 @@
     <div class="closing__links">
       <div class="grid">
         <div class="span-4"><a class="nav__logo" href="#top"><span class="brand-mark" aria-hidden="true"></span>Unbound</a></div>
-        <div class="span-2 footer__col"><h3>Engine</h3><ul><li><a href="#workflow">Workflow</a></li><li><a href="/unity-compatibility/">Compatibility</a></li><li><a href="/unity-alternative/">Unity alternative</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Engine</h3><ul><li><a href="#workflow">Workflow</a></li><li><a href="#platforms">Platforms</a></li><li><a href="/unity-compatibility/">Compatibility</a></li><li><a href="/unity-alternative/">Unity alternative</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Developers</h3><ul><li><a href="https://github.com/ShayperCool/unbound#use">Docs</a></li><li><a href="/run-unity-project-without-unity/">Run a project</a></li><li><a href="/ai-development/">AI and MCP setup</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Project</h3><ul><li><a href="https://github.com/ShayperCool/unbound">GitHub</a></li><li><a href="https://github.com/ShayperCool/unbound/issues">Issues</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Project</h3><ul><li><a href="https://github.com/ShayperCool/unbound">GitHub</a></li><li><a href="https://github.com/ShayperCool/unbound-packages">Packages</a></li><li><a href="https://github.com/ShayperCool/unbound/issues">Issues</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Downloads</h3><ul><li><a href="https://github.com/ShayperCool/unbound/releases">Releases</a></li><li><a href="https://github.com/ShayperCool/unbound-showcase">Demo project</a></li></ul></div>
       </div>
       <div class="footer__legal"><span>© 2026 Unbound</span><a href="https://github.com/ShayperCool/unbound/blob/main/LICENSE">MIT License</a><span>Unbound is independent of Unity Technologies.</span></div>
